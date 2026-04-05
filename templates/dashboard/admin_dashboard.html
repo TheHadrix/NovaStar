@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="container page-head">
+    <div>
+        <p class="eyebrow">Operations</p>
+        <h1>Commerce command center</h1>
+    </div>
+    <div x-data="{period: '{{ period }}'}" class="period-switcher">
+        <a :class="period === '7' ? 'active' : ''" href="?period=7">7 days</a>
+        <a :class="period === '30' ? 'active' : ''" href="?period=30">30 days</a>
+        <a :class="period === '365' ? 'active' : ''" href="?period=365">1 year</a>
+    </div>
+</section>
+<section class="container stat-grid">
+    <div class="stat-card"><span>Revenue</span><strong>${{ metrics.revenue }}</strong></div>
+    <div class="stat-card"><span>Paid orders</span><strong>{{ metrics.orders }}</strong></div>
+    <div class="stat-card"><span>Customers</span><strong>{{ metrics.customers }}</strong></div>
+    <div class="stat-card"><span>Open tickets</span><strong>{{ metrics.tickets_open }}</strong></div>
+    <div class="stat-card"><span>Pending reviews</span><strong>{{ metrics.reviews_pending }}</strong></div>
+</section>
+<section class="container two-col">
+    <div class="panel">
+        <h3>Sales performance</h3>
+        {% for point in sales_series %}
+            <div class="bar-row"><span>{{ point.month|date:'M Y' }}</span><div class="bar"><i style="width:{% widthratio point.total 5000 100 %}%"></i></div><strong>${{ point.total|default:0 }}</strong></div>
+        {% empty %}<p>No paid order data yet.</p>{% endfor %}
+    </div>
+    <div class="panel">
+        <h3>Traffic</h3>
+        {% for point in traffic_series %}
+            <div class="bar-row"><span>{{ point.label }}</span><div class="bar warm"><i style="width:{% widthratio point.visits 1600 100 %}%"></i></div><strong>{{ point.visits }}</strong></div>
+        {% endfor %}
+    </div>
+</section>
+<section class="container two-col">
+    <div class="panel">
+        <h3>Best sellers</h3>
+        {% for product in best_sellers %}
+            <div class="list-row"><span>{{ product.name }}</span><strong>{{ product.quantity_sold|default:0 }} sold</strong></div>
+        {% endfor %}
+        <div class="stack-links top-gap">
+            <a href="/django-admin/catalog/product/">Manage products</a>
+            <a href="/django-admin/catalog/category/">Manage categories</a>
+            <a href="/django-admin/orders/coupon/">Manage discount codes</a>
+            <a href="/django-admin/catalog/productreview/">Moderate reviews</a>
+            <a href="/django-admin/supportdesk/supportticket/">Support inbox</a>
+            <a href="/django-admin/accounts/user/">Customers</a>
+        </div>
+    </div>
+    <div class="panel">
+        <h3>Recent orders</h3>
+        {% for order in recent_orders %}
+            <div class="list-row"><span>{{ order.order_number }} - {{ order.user }}</span><strong>{{ order.status }}</strong></div>
+        {% endfor %}
+        <h3 class="top-gap">Support queue</h3>
+        {% for ticket in support_tickets %}
+            <div class="list-row"><span>{{ ticket.subject }}</span><strong>{{ ticket.priority }}</strong></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Addresses{% endblock %}
+{% block content %}
+<section class="container page-head"><div><p class="eyebrow">Address book</p><h1>Shipping addresses</h1></div></section>
+<section class="container two-col">
+    <div class="panel">
+        <h3>Add address</h3>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save address</button>
+        </form>
+    </div>
+    <div class="panel">
+        <h3>Saved addresses</h3>
+        {% for address in addresses %}
+            <article class="address-card">
+                <strong>{{ address.title }}</strong>
+                <p>{{ address.full_name }} - {{ address.phone }}</p>
+                <p>{{ address.line1 }}, {{ address.city }}, {{ address.state }}</p>
+                <a href="{% url 'account-address-delete' address.pk %}">Delete</a>
+            </article>
+        {% empty %}<p>No addresses yet.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

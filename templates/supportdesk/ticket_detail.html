@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ ticket.subject }}{% endblock %}
+{% block content %}
+<section class="container page-head"><div><p class="eyebrow">Ticket</p><h1>{{ ticket.subject }}</h1></div></section>
+<section class="container two-col">
+    <div class="panel">
+        <p>{{ ticket.message }}</p>
+        <p>Status: <strong>{{ ticket.status }}</strong></p>
+        {% for reply in ticket.replies.all %}
+            <article class="review-card">
+                <strong>{{ reply.author }}</strong>
+                <p>{{ reply.message }}</p>
+            </article>
+        {% endfor %}
+    </div>
+    <div class="panel">
+        <h3>Reply</h3>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Send reply</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

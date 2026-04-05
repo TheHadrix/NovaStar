@@ -1,0 +1,23 @@
+<article class="product-card">
+    <a href="{{ product.get_absolute_url }}" class="product-visual">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <div class="placeholder-art">{{ product.name|slice:':1' }}</div>
+        {% endif %}
+    </a>
+    <div class="product-copy">
+        <p class="eyebrow">{{ product.category.name|default:'General' }}</p>
+        <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+        <p>{{ product.short_description }}</p>
+        <div class="product-meta">
+            <span class="price">${{ product.price }}</span>
+            <span>{{ product.avg_rating|floatformat:1 }}★</span>
+        </div>
+        <form action="{% url 'cart-add' product.id %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit">Add to cart</button>
+        </form>
+    </div>
+</article>

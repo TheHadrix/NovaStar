@@ -1,0 +1,12 @@
+<div class="product-grid">
+    {% for product in page_obj %}
+        {% include 'includes/product_card.html' with product=product %}
+    {% empty %}
+        <p>No products match your filters yet.</p>
+    {% endfor %}
+</div>
+<div class="pagination">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+</div>

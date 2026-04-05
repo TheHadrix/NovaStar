@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<section class="container page-head"><div><p class="eyebrow">Account</p><h1>Customer dashboard</h1></div></section>
+<section class="container stat-grid">
+    <div class="stat-card"><span>Total orders</span><strong>{{ stats.total_orders|default:0 }}</strong></div>
+    <div class="stat-card"><span>Total spent</span><strong>${{ stats.total_spent|default:0 }}</strong></div>
+    <div class="stat-card"><span>Wishlist items</span><strong>{{ wishlist_count }}</strong></div>
+    <div class="stat-card"><span>Tickets</span><strong>{{ ticket_count }}</strong></div>
+</section>
+<section class="container two-col">
+    <div class="panel">
+        <h3>Recent orders</h3>
+        {% for order in orders %}
+            <div class="list-row"><span>{{ order.order_number }}</span><strong>{{ order.status }}</strong></div>
+        {% empty %}<p>No orders yet.</p>{% endfor %}
+    </div>
+    <div class="panel">
+        <h3>Quick links</h3>
+        <div class="stack-links">
+            <a href="{% url 'account-orders' %}">Order history</a>
+            <a href="{% url 'account-addresses' %}">Manage addresses</a>
+            <a href="{% url 'wishlist' %}">Wishlist</a>
+            <a href="{% url 'account-profile' %}">Profile settings</a>
+            <a href="{% url 'support-list' %}">Support tickets</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

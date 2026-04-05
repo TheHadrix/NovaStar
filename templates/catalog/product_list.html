@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Shop | Northstar{% endblock %}
+{% block content %}
+<section class="container page-head">
+    <div>
+        <p class="eyebrow">Catalog</p>
+        <h1>{% if category %}{{ category.name }}{% else %}All products{% endif %}</h1>
+    </div>
+</section>
+<section class="container shop-layout">
+    <aside class="filter-panel">
+        <form method="get" hx-get="." hx-target="#product-grid" hx-push-url="true">
+            <label>Search {{ filter.form.q }}</label>
+            <label>Category {{ filter.form.category }}</label>
+            <label>Tag {{ filter.form.tag }}</label>
+            <label>Min price {{ filter.form.min_price }}</label>
+            <label>Max price {{ filter.form.max_price }}</label>
+            <label>Featured {{ filter.form.featured }}</label>
+            <button type="submit">Apply filters</button>
+        </form>
+    </aside>
+    <div id="product-grid">
+        {% include 'catalog/partials/product_grid.html' %}
+    </div>
+</section>
+{% endblock %}

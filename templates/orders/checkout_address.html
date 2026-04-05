@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - Address{% endblock %}
+{% block content %}
+<section class="container page-head"><div><p class="eyebrow">Checkout</p><h1>Step 1 - Shipping details</h1></div></section>
+<section class="container checkout-grid">
+    <div class="panel">
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Continue to payment</button>
+        </form>
+        <p class="helper-text">Need a new address? Add one from your <a href="{% url 'account-addresses' %}">address book</a>.</p>
+    </div>
+    <aside class="summary-card">
+        <h3>Coupon</h3>
+        <form method="post" action="{% url 'apply-coupon' %}" class="stack-form">
+            {% csrf_token %}
+            {{ coupon_form.as_p }}
+            <button type="submit">Apply code</button>
+        </form>
+        <hr>
+        <p>Subtotal <strong>${{ totals.subtotal }}</strong></p>
+        <p>Discount <strong>${{ totals.discount }}</strong></p>
+        <p>Shipping <strong>${{ totals.shipping }}</strong></p>
+        <p>Total <strong>${{ totals.total }}</strong></p>
+    </aside>
+</section>
+{% endblock %}

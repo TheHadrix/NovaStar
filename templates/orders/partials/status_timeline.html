@@ -1,0 +1,10 @@
+<h3>Status timeline</h3>
+{% for update in order.status_updates.all %}
+    <div class="timeline-item">
+        <strong>{{ update.status }}</strong>
+        <p>{{ update.note }}</p>
+        <small>{{ update.created_at }}</small>
+    </div>
+{% empty %}
+    <p>No status updates yet.</p>
+{% endfor %}

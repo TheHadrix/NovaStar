@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Support center{% endblock %}
+{% block content %}
+<section class="container page-head"><div><p class="eyebrow">Support</p><h1>Your ticket activity</h1></div></section>
+<section class="container panel">
+    {% for ticket in tickets %}
+        <div class="list-row"><span>{{ ticket.subject }}</span><strong>{{ ticket.status }}</strong></div>
+    {% empty %}<p>No ticket activity yet.</p>{% endfor %}
+</section>
+{% endblock %}

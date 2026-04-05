@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Northstar Commerce{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <p class="eyebrow">Monolithic Django commerce done right</p>
+            <h1>Elegant storefronts, fast checkout, and confident operations.</h1>
+            <p class="hero-text">A polished buying journey for customers, plus a pragmatic admin workspace for merchandising, support, and order operations.</p>
+            <div class="hero-actions">
+                <a class="button primary" href="{% url 'product-list' %}">Browse collection</a>
+                <a class="button ghost" href="{% url 'admin-dashboard' %}">Preview admin analytics</a>
+            </div>
+        </div>
+        <div class="hero-panel">
+            <div>
+                <strong>Fast checkout</strong>
+                <p>Coupons, address book, and simulated payments in a guided flow.</p>
+            </div>
+            <div>
+                <strong>Live-ready admin</strong>
+                <p>Manage products, customers, reviews, and support tickets from one place.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container section-head">
+    <div>
+        <p class="eyebrow">Featured</p>
+        <h2>Flagship products</h2>
+    </div>
+</section>
+<section class="container product-grid">
+    {% for product in featured_products %}
+        {% include 'includes/product_card.html' with product=product %}
+    {% empty %}
+        <p>Add products from the admin to populate the storefront.</p>
+    {% endfor %}
+</section>
+
+<section class="container section-head">
+    <div>
+        <p class="eyebrow">Explore</p>
+        <h2>Top-level categories</h2>
+    </div>
+</section>
+<section class="container category-grid">
+    {% for category in top_categories %}
+        <a class="category-card" href="{% url 'product-list-by-category' category.slug %}">
+            <span>{{ category.name }}</span>
+            <strong>{{ category.product_count }} items</strong>
+        </a>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<section class="container page-head"><div><p class="eyebrow">Orders</p><h1>Order history</h1></div></section>
+<section class="container panel">
+    {% for order in orders %}
+        <a class="order-row" href="{% url 'account-order-detail' order.order_number %}">
+            <span>{{ order.order_number }}</span>
+            <span>{{ order.created_at|date:'M d, Y' }}</span>
+            <strong>{{ order.status }}</strong>
+            <strong>${{ order.total_amount }}</strong>
+        </a>
+    {% empty %}<p>No orders placed yet.</p>{% endfor %}
+</section>
+{% endblock %}

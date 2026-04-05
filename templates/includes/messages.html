@@ -1,0 +1,7 @@
+{% if messages %}
+<section class="container message-stack">
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</section>
+{% endif %}

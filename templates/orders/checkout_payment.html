@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - Payment{% endblock %}
+{% block content %}
+<section class="container page-head"><div><p class="eyebrow">Checkout</p><h1>Step 2 - Payment simulation</h1></div></section>
+<section class="container checkout-grid">
+    <div class="panel">
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Review order</button>
+        </form>
+    </div>
+    <aside class="summary-card">
+        <p>Subtotal <strong>${{ totals.subtotal }}</strong></p>
+        <p>Discount <strong>${{ totals.discount }}</strong></p>
+        <p>Shipping <strong>${{ totals.shipping }}</strong></p>
+        <p>Total <strong>${{ totals.total }}</strong></p>
+    </aside>
+</section>
+{% endblock %}
