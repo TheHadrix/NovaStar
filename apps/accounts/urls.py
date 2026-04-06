@@ -3,7 +3,7 @@ from django.urls import path
 
 from .views import (
     AccountLoginView,
-    AccountLogoutView,
+    account_logout,
     SignUpView,
     address_delete,
     address_list,
@@ -18,7 +18,7 @@ from .views import (
 
 urlpatterns = [
     path('login/', AccountLoginView.as_view(), name='login'),
-    path('logout/', AccountLogoutView.as_view(), name='logout'),
+    path('logout/', account_logout, name='logout'),
     path('signup/', SignUpView.as_view(), name='signup'),
     path('dashboard/', dashboard, name='account-dashboard'),
     path('profile/', profile, name='account-profile'),

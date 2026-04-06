@@ -1,11 +1,10 @@
-{% extends 'base.html' %}
+{% extends 'accounts/panel_base.html' %}
 {% block title %}{{ ticket.subject }}{% endblock %}
-{% block content %}
-<section class="container page-head"><div><p class="eyebrow">Ticket</p><h1>{{ ticket.subject }}</h1></div></section>
-<section class="container two-col">
+{% block panel_content %}
+<section class="panel-split">
     <div class="panel">
+        <div class="list-row"><h3>{{ ticket.subject }}</h3><span class="badge">{{ ticket.status }}</span></div>
         <p>{{ ticket.message }}</p>
-        <p>Status: <strong>{{ ticket.status }}</strong></p>
         {% for reply in ticket.replies.all %}
             <article class="review-card">
                 <strong>{{ reply.author }}</strong>

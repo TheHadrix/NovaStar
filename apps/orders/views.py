@@ -13,9 +13,18 @@ from .models import Coupon, Order
 from .services import create_order_from_cart, get_valid_coupon, totals_for_cart
 
 
-def cart_detail(request):
+def _cart_context(request):
     cart = Cart(request)
-    return render(request, 'orders/cart.html', {'cart': cart, 'coupon_form': CouponApplyForm()})
+    return {'cart': cart, 'coupon_form': CouponApplyForm()}
+
+
+def _render_cart_response(request):
+    template = 'orders/partials/cart_content.html' if getattr(request, 'htmx', False) else 'orders/cart.html'
+    return render(request, template, _cart_context(request))
+
+
+def cart_detail(request):
+    return _render_cart_response(request)
 
 
 @require_POST
@@ -26,7 +35,7 @@ def cart_add(request, product_id):
     if form.is_valid():
         cart.add(product, quantity=form.cleaned_data['quantity'])
         messages.success(request, 'Cart updated.')
-    return redirect('cart-detail')
+    return _render_cart_response(request) if getattr(request, 'htmx', False) else redirect('cart-detail')
 
 
 @require_POST
@@ -37,7 +46,7 @@ def cart_update(request, product_id):
     if form.is_valid():
         cart.add(product, quantity=form.cleaned_data['quantity'], override=True)
         messages.success(request, 'Quantity updated.')
-    return redirect('cart-detail')
+    return _render_cart_response(request) if getattr(request, 'htmx', False) else redirect('cart-detail')
 
 
 @require_POST
@@ -46,7 +55,7 @@ def cart_remove(request, product_id):
     product = get_object_or_404(Product, pk=product_id)
     cart.remove(product)
     messages.info(request, 'Product removed from cart.')
-    return redirect('cart-detail')
+    return _render_cart_response(request) if getattr(request, 'htmx', False) else redirect('cart-detail')
 
 
 @require_POST

@@ -1,9 +1,26 @@
 {% extends 'base.html' %}
 {% block title %}{{ product.name }} | Northstar{% endblock %}
 {% block content %}
-<section class="container detail-grid">
+<section class="container detail-grid" x-data="{activeImage: '{% if product.image %}{{ product.image.url }}{% elif product.gallery_images.first %}{{ product.gallery_images.first.image.url }}{% else %}''{% endif %}'}">
     <div class="detail-media">
-        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="placeholder-art giant">{{ product.name|slice:':1' }}</div>{% endif %}
+        <template x-if="activeImage">
+            <img :src="activeImage" alt="{{ product.name }}">
+        </template>
+        <template x-if="!activeImage">
+            <div class="placeholder-art giant">{{ product.name|slice:':1' }}</div>
+        </template>
+        <div class="gallery-strip">
+            {% if product.image %}
+                <button type="button" class="thumb-button" @click="activeImage='{{ product.image.url }}'">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                </button>
+            {% endif %}
+            {% for gallery in product.gallery_images.all %}
+                <button type="button" class="thumb-button" @click="activeImage='{{ gallery.image.url }}'">
+                    <img src="{{ gallery.image.url }}" alt="{{ gallery.alt_text|default:product.name }}">
+                </button>
+            {% endfor %}
+        </div>
     </div>
     <div>
         <p class="eyebrow">{{ product.category.name|default:'General' }}</p>

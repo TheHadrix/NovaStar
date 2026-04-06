@@ -5,11 +5,9 @@ from .models import Address, User
 
 
 class SignUpForm(UserCreationForm):
-    email = forms.EmailField()
-
     class Meta:
         model = User
-        fields = ('username', 'first_name', 'last_name', 'email', 'phone')
+        fields = ('username', 'phone', 'password1', 'password2')
 
 
 class ProfileForm(forms.ModelForm):

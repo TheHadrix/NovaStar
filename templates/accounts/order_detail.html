@@ -1,12 +1,11 @@
-{% extends 'base.html' %}
+{% extends 'accounts/panel_base.html' %}
 {% block title %}Order {{ order.order_number }}{% endblock %}
-{% block content %}
-<section class="container page-head"><div><p class="eyebrow">Order detail</p><h1>{{ order.order_number }}</h1></div></section>
-<section class="container two-col">
+{% block panel_content %}
+<section class="panel-split">
     <div class="panel">
         <h3>Items</h3>
         {% for item in order.items.all %}
-            <div class="list-row"><span>{{ item.product_name }} x {{ item.quantity }}</span><strong>${{ item.line_total }}</strong></div>
+            <div class="list-row bordered"><span>{{ item.product_name }} x {{ item.quantity }}</span><strong>${{ item.line_total }}</strong></div>
         {% endfor %}
     </div>
     <div class="panel">

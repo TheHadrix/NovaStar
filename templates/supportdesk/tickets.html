@@ -1,8 +1,7 @@
-{% extends 'base.html' %}
+{% extends 'accounts/panel_base.html' %}
 {% block title %}Support tickets{% endblock %}
-{% block content %}
-<section class="container page-head"><div><p class="eyebrow">Support</p><h1>Ticketing system</h1></div></section>
-<section class="container two-col">
+{% block panel_content %}
+<section class="panel-split">
     <div class="panel">
         <h3>Create a ticket</h3>
         <form method="post" class="stack-form">

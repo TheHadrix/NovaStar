@@ -1,0 +1,35 @@
+{% extends 'dashboard/panel_base.html' %}
+{% block title %}Ticket {{ ticket.pk }}{% endblock %}
+{% block panel_content %}
+<section class="panel-split">
+    <div class="panel">
+        <h3>Ticket workflow</h3>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" name="save_ticket">Save ticket</button>
+        </form>
+        <h3 class="top-gap">Replies</h3>
+        {% for reply in ticket.replies.all %}
+            <article class="review-card">
+                <strong>{{ reply.author }}</strong>
+                <p>{{ reply.message }}</p>
+                <small>{{ reply.created_at }}</small>
+            </article>
+        {% empty %}<p>No replies yet.</p>{% endfor %}
+    </div>
+    <div class="panel">
+        <h3>Send internal/customer reply</h3>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ reply_form.as_p }}
+            <button type="submit" name="send_reply">Send reply</button>
+        </form>
+        <div class="top-gap">
+            <p><strong>Customer:</strong> {{ ticket.user }}</p>
+            <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+            <p><strong>Status:</strong> {{ ticket.status }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

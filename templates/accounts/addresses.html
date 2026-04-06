@@ -1,8 +1,7 @@
-{% extends 'base.html' %}
+{% extends 'accounts/panel_base.html' %}
 {% block title %}Addresses{% endblock %}
-{% block content %}
-<section class="container page-head"><div><p class="eyebrow">Address book</p><h1>Shipping addresses</h1></div></section>
-<section class="container two-col">
+{% block panel_content %}
+<section class="panel-split">
     <div class="panel">
         <h3>Add address</h3>
         <form method="post" class="stack-form">
@@ -15,7 +14,7 @@
         <h3>Saved addresses</h3>
         {% for address in addresses %}
             <article class="address-card">
-                <strong>{{ address.title }}</strong>
+                <div class="list-row"><strong>{{ address.title }}</strong>{% if address.is_default %}<span class="badge success">Default</span>{% endif %}</div>
                 <p>{{ address.full_name }} - {{ address.phone }}</p>
                 <p>{{ address.line1 }}, {{ address.city }}, {{ address.state }}</p>
                 <a href="{% url 'account-address-delete' address.pk %}">Delete</a>

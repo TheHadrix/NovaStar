@@ -3,6 +3,7 @@
 {% block content %}
 <section class="container narrow panel auth-panel">
     <h1>Create your account</h1>
+    <p class="helper-text">Start with just your username, phone number, and password. You can complete the rest later.</p>
     <form method="post" class="stack-form">
         {% csrf_token %}
         {{ form.as_p }}

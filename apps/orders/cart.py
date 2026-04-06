@@ -37,13 +37,16 @@ class Cart:
     def __iter__(self):
         product_ids = self.cart.keys()
         products = Product.objects.filter(id__in=product_ids)
-        cart = self.cart.copy()
         for product in products:
-            item = cart[str(product.id)]
-            item['product'] = product
-            item['price'] = Decimal(item['price'])
-            item['total_price'] = item['price'] * item['quantity']
-            yield item
+            stored_item = self.cart[str(product.id)]
+            price = Decimal(stored_item['price'])
+            quantity = stored_item['quantity']
+            yield {
+                'product': product,
+                'quantity': quantity,
+                'price': price,
+                'total_price': price * quantity,
+            }
 
     def __len__(self):
         return sum(item['quantity'] for item in self.cart.values())

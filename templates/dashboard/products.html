@@ -1,0 +1,73 @@
+{% extends 'dashboard/panel_base.html' %}
+{% block title %}Products{% endblock %}
+{% block panel_content %}
+<section class="panel-split admin-grid-wide">
+    <div class="panel">
+        <div class="list-row heading-row"><h3>Add product</h3><span class="badge">Quick create</span></div>
+        <form method="post" enctype="multipart/form-data" class="stack-form" x-data="imagePreview()">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="preview-grid" x-show="featuredPreview || galleryPreviews.length">
+                <template x-if="featuredPreview">
+                    <div class="preview-card"><small>Cover</small><img :src="featuredPreview" alt="Preview"></div>
+                </template>
+                <template x-for="preview in galleryPreviews" :key="preview">
+                    <div class="preview-card"><small>Gallery</small><img :src="preview" alt="Gallery preview"></div>
+                </template>
+            </div>
+            <button type="submit">Create product</button>
+        </form>
+    </div>
+    <div class="panel">
+        <div class="list-row heading-row"><h3>Catalog inventory</h3><span class="badge">{{ products|length }} products</span></div>
+        <div class="table-shell">
+            <table class="data-table">
+                <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Inventory</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr id="product-row-{{ product.pk }}">
+                            <td>
+                                <strong>{{ product.name }}</strong><br>
+                                <small>{% for tag in product.tags.all %}#{{ tag.name }} {% empty %}No tags{% endfor %}</small>
+                            </td>
+                            <td>{{ product.category.name|default:'-' }}</td>
+                            <td>${{ product.price }}</td>
+                            <td>{{ product.inventory }}</td>
+                            <td><span class="badge {% if product.status == 'active' %}success{% endif %}">{{ product.status }}</span></td>
+                            <td class="action-links">
+                                <a href="{% url 'admin-product-edit' product.pk %}">Edit</a>
+                                <button class="link-button" hx-post="{% url 'admin-product-delete' product.pk %}" hx-target="#product-row-{{ product.pk }}" hx-swap="outerHTML" hx-confirm="Delete {{ product.name }}?">Delete</button>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6">No products yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+<script>
+function imagePreview() {
+  return {
+    featuredPreview: '',
+    galleryPreviews: [],
+    init() {
+      const cover = this.$root.querySelector('input[name="image"]');
+      const gallery = this.$root.querySelector('input[name="gallery_images"]');
+      if (cover) {
+        cover.addEventListener('change', (event) => {
+          const file = event.target.files[0];
+          this.featuredPreview = file ? URL.createObjectURL(file) : '';
+        });
+      }
+      if (gallery) {
+        gallery.addEventListener('change', (event) => {
+          this.galleryPreviews = Array.from(event.target.files).map((file) => URL.createObjectURL(file));
+        });
+      }
+    },
+  };
+}
+</script>
+{% endblock %}

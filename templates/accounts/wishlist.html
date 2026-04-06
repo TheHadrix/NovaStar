@@ -1,10 +1,12 @@
-{% extends 'base.html' %}
+{% extends 'accounts/panel_base.html' %}
 {% block title %}Wishlist{% endblock %}
-{% block content %}
-<section class="container page-head"><div><p class="eyebrow">Wishlist</p><h1>Saved for later</h1></div></section>
-<section class="container product-grid">
-    {% for item in items %}
-        {% include 'includes/product_card.html' with product=item.product %}
-    {% empty %}<p>Your wishlist is empty.</p>{% endfor %}
+{% block panel_content %}
+<section class="panel">
+    <h3>Saved for later</h3>
+    <div class="product-grid">
+        {% for item in items %}
+            {% include 'includes/product_card.html' with product=item.product %}
+        {% empty %}<p>Your wishlist is empty.</p>{% endfor %}
+    </div>
 </section>
 {% endblock %}

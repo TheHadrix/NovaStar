@@ -1,0 +1,10 @@
+<article class="review-card" id="review-card-{{ review.pk }}">
+    <div class="list-row"><strong>{{ review.product.name }}</strong><span class="badge {% if review.is_approved %}success{% endif %}">{% if review.is_approved %}approved{% else %}pending{% endif %}</span></div>
+    <p>{{ review.rating }} stars by {{ review.user }}</p>
+    <p>{{ review.title }}</p>
+    <p>{{ review.comment }}</p>
+    <div class="action-links top-gap">
+        <button class="link-button" hx-post="{% url 'admin-review-toggle' review.pk %}" hx-target="#review-card-{{ review.pk }}" hx-swap="outerHTML">{% if review.is_approved %}Unapprove{% else %}Approve{% endif %}</button>
+        <button class="link-button" hx-post="{% url 'admin-review-delete' review.pk %}" hx-target="#review-card-{{ review.pk }}" hx-swap="outerHTML" hx-confirm="Delete this review?">Delete</button>
+    </div>
+</article>

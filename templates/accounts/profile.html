@@ -1,8 +1,8 @@
-{% extends 'base.html' %}
+{% extends 'accounts/panel_base.html' %}
 {% block title %}Profile{% endblock %}
-{% block content %}
-<section class="container narrow panel">
-    <h1>Profile settings</h1>
+{% block panel_content %}
+<section class="panel narrow-panel">
+    <h3>Profile settings</h3>
     <form method="post" enctype="multipart/form-data" class="stack-form">
         {% csrf_token %}
         {{ form.as_p }}

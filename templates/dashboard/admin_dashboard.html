@@ -1,62 +1,79 @@
-{% extends 'base.html' %}
+{% extends 'dashboard/panel_base.html' %}
 {% block title %}Admin dashboard{% endblock %}
-{% block content %}
-<section class="container page-head">
-    <div>
-        <p class="eyebrow">Operations</p>
-        <h1>Commerce command center</h1>
-    </div>
+{% block panel_content %}
+{{ sales_chart_data|json_script:'sales-chart-data' }}
+{{ traffic_chart_data|json_script:'traffic-chart-data' }}
+<section class="toolbar-row">
     <div x-data="{period: '{{ period }}'}" class="period-switcher">
         <a :class="period === '7' ? 'active' : ''" href="?period=7">7 days</a>
         <a :class="period === '30' ? 'active' : ''" href="?period=30">30 days</a>
         <a :class="period === '365' ? 'active' : ''" href="?period=365">1 year</a>
     </div>
 </section>
-<section class="container stat-grid">
-    <div class="stat-card"><span>Revenue</span><strong>${{ metrics.revenue }}</strong></div>
-    <div class="stat-card"><span>Paid orders</span><strong>{{ metrics.orders }}</strong></div>
-    <div class="stat-card"><span>Customers</span><strong>{{ metrics.customers }}</strong></div>
-    <div class="stat-card"><span>Open tickets</span><strong>{{ metrics.tickets_open }}</strong></div>
-    <div class="stat-card"><span>Pending reviews</span><strong>{{ metrics.reviews_pending }}</strong></div>
+<section class="panel-card-grid">
+    <div class="stat-card accent"><span>Customers</span><strong>{{ metrics.customers }}</strong></div>
+    <div class="stat-card accent"><span>Pending reviews</span><strong>{{ metrics.reviews_pending }}</strong></div>
+    <div class="stat-card accent"><span>Open tickets</span><strong>{{ metrics.tickets_open }}</strong></div>
 </section>
-<section class="container two-col">
-    <div class="panel">
+<section class="panel-split">
+    <div class="panel chart-panel">
         <h3>Sales performance</h3>
-        {% for point in sales_series %}
-            <div class="bar-row"><span>{{ point.month|date:'M Y' }}</span><div class="bar"><i style="width:{% widthratio point.total 5000 100 %}%"></i></div><strong>${{ point.total|default:0 }}</strong></div>
-        {% empty %}<p>No paid order data yet.</p>{% endfor %}
+        <canvas id="salesChart" height="220"></canvas>
     </div>
-    <div class="panel">
+    <div class="panel chart-panel">
         <h3>Traffic</h3>
-        {% for point in traffic_series %}
-            <div class="bar-row"><span>{{ point.label }}</span><div class="bar warm"><i style="width:{% widthratio point.visits 1600 100 %}%"></i></div><strong>{{ point.visits }}</strong></div>
-        {% endfor %}
+        <canvas id="trafficChart" height="220"></canvas>
     </div>
 </section>
-<section class="container two-col">
+<section class="panel-split">
     <div class="panel">
         <h3>Best sellers</h3>
         {% for product in best_sellers %}
-            <div class="list-row"><span>{{ product.name }}</span><strong>{{ product.quantity_sold|default:0 }} sold</strong></div>
-        {% endfor %}
-        <div class="stack-links top-gap">
-            <a href="/django-admin/catalog/product/">Manage products</a>
-            <a href="/django-admin/catalog/category/">Manage categories</a>
-            <a href="/django-admin/orders/coupon/">Manage discount codes</a>
-            <a href="/django-admin/catalog/productreview/">Moderate reviews</a>
-            <a href="/django-admin/supportdesk/supportticket/">Support inbox</a>
-            <a href="/django-admin/accounts/user/">Customers</a>
-        </div>
+            <div class="list-row bordered"><span>{{ product.name }}</span><strong>{{ product.quantity_sold|default:0 }} sold</strong></div>
+        {% empty %}<p>No sales yet.</p>{% endfor %}
     </div>
     <div class="panel">
         <h3>Recent orders</h3>
         {% for order in recent_orders %}
-            <div class="list-row"><span>{{ order.order_number }} - {{ order.user }}</span><strong>{{ order.status }}</strong></div>
-        {% endfor %}
+            <div class="list-row bordered"><span>{{ order.order_number }} - {{ order.user }}</span><strong>{{ order.status }}</strong></div>
+        {% empty %}<p>No orders yet.</p>{% endfor %}
         <h3 class="top-gap">Support queue</h3>
         {% for ticket in support_tickets %}
-            <div class="list-row"><span>{{ ticket.subject }}</span><strong>{{ ticket.priority }}</strong></div>
-        {% endfor %}
+            <div class="list-row bordered"><span>{{ ticket.subject }}</span><strong>{{ ticket.priority }}</strong></div>
+        {% empty %}<p>No tickets yet.</p>{% endfor %}
     </div>
 </section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const salesChartData = JSON.parse(document.getElementById('sales-chart-data').textContent);
+  const trafficChartData = JSON.parse(document.getElementById('traffic-chart-data').textContent);
+  new Chart(document.getElementById('salesChart'), {
+    type: 'line',
+    data: {
+      labels: salesChartData.labels,
+      datasets: [{
+        label: 'Revenue',
+        data: salesChartData.values,
+        borderColor: '#1e6f5c',
+        backgroundColor: 'rgba(30,111,92,0.12)',
+        fill: true,
+        tension: 0.35,
+      }],
+    },
+    options: {responsive: true, maintainAspectRatio: false},
+  });
+  new Chart(document.getElementById('trafficChart'), {
+    type: 'bar',
+    data: {
+      labels: trafficChartData.labels,
+      datasets: [{
+        label: 'Visits',
+        data: trafficChartData.values,
+        backgroundColor: ['#c65d2e', '#e58f4b', '#1e6f5c', '#9c7f63'],
+        borderRadius: 12,
+      }],
+    },
+    options: {responsive: true, maintainAspectRatio: false},
+  });
+</script>
 {% endblock %}

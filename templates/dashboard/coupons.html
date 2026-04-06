@@ -1,0 +1,36 @@
+{% extends 'dashboard/panel_base.html' %}
+{% block title %}Coupons{% endblock %}
+{% block panel_content %}
+<section class="panel-split">
+    <div class="panel">
+        <h3>Create coupon</h3>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save coupon</button>
+        </form>
+    </div>
+    <div class="panel">
+        <div class="table-shell">
+            <table class="data-table">
+                <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Usage</th><th>Expires</th><th>Actions</th></tr></thead>
+                <tbody>
+                    {% for coupon in coupons %}
+                        <tr>
+                            <td>{{ coupon.code }}</td>
+                            <td>{{ coupon.discount_type }}</td>
+                            <td>{{ coupon.value }}</td>
+                            <td>{{ coupon.used_count }}/{{ coupon.usage_limit }}</td>
+                            <td>{{ coupon.valid_to|date:'M d, Y H:i' }}</td>
+                            <td class="action-links">
+                                <a href="{% url 'admin-coupon-edit' coupon.pk %}">Edit</a>
+                                <a href="{% url 'admin-coupon-delete' coupon.pk %}">Delete</a>
+                            </td>
+                        </tr>
+                    {% empty %}<tr><td colspan="6">No coupons yet.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

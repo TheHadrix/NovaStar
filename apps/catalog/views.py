@@ -42,7 +42,11 @@ def product_list(request, category_slug=None):
 
 
 def product_detail(request, slug):
-    product = get_object_or_404(Product.objects.select_related('category').prefetch_related('reviews__user', 'tags'), slug=slug, status='active')
+    product = get_object_or_404(
+        Product.objects.select_related('category').prefetch_related('reviews__user', 'tags', 'gallery_images'),
+        slug=slug,
+        status='active',
+    )
     form = AddToCartForm(request.POST or None)
     review_form = ReviewForm(request.POST or None, prefix='review')
 

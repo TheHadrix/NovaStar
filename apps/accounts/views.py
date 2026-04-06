@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import logout
 from django.contrib.auth.views import LoginView, LogoutView
 from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect, render
@@ -20,8 +21,10 @@ class AccountLoginView(LoginView):
     template_name = 'registration/login.html'
 
 
-class AccountLogoutView(LogoutView):
-    next_page = reverse_lazy('home')
+def account_logout(request):
+    logout(request)
+    messages.success(request, 'You have been logged out.')
+    return redirect('home')
 
 
 @method_decorator(ratelimit(key='ip', rate='3/m', method='POST', block=True), name='dispatch')

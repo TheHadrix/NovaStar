@@ -1,0 +1,35 @@
+{% extends 'dashboard/panel_base.html' %}
+{% block title %}Categories{% endblock %}
+{% block panel_content %}
+<section class="panel-split">
+    <div class="panel">
+        <h3>Create category</h3>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save category</button>
+        </form>
+    </div>
+    <div class="panel">
+        <h3>Category tree</h3>
+        {% for category in categories %}
+            <div class="list-row bordered" id="category-row-{{ category.pk }}">
+                <div>
+                    <strong>{{ category.name }}</strong><br>
+                    <small>{{ category.parent.name|default:'Root' }}</small>
+                </div>
+                <span class="action-links">
+                    <a href="{% url 'admin-category-edit' category.pk %}">Edit</a>
+                    <button class="link-button" hx-post="{% url 'admin-category-delete' category.pk %}" hx-target="#category-row-{{ category.pk }}" hx-swap="outerHTML" hx-confirm="Delete {{ category.name }}?">Delete</button>
+                </span>
+            </div>
+        {% empty %}<p>No categories yet.</p>{% endfor %}
+        <h3 class="top-gap">Popular tags</h3>
+        <div class="tag-row">
+            {% for tag in tag_cloud %}
+                <span>#{{ tag.name }} ({{ tag.product_count }})</span>
+            {% empty %}<p>No tags yet.</p>{% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

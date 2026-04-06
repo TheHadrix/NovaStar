@@ -1,0 +1,29 @@
+{% extends 'dashboard/panel_base.html' %}
+{% block panel_content %}
+<section class="panel narrow-panel">
+    <p class="eyebrow">Editing</p>
+    <h3>{{ object_label }}</h3>
+    <form method="post" enctype="multipart/form-data" class="stack-form" x-data="imagePreview()">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if gallery_images %}
+            <div class="preview-grid">
+                {% for image in gallery_images %}
+                    <div class="preview-card"><small>Gallery</small><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:object_label }}"></div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="action-links top-gap">
+            <button type="submit">Save changes</button>
+            <a href="javascript:history.back()">Cancel</a>
+        </div>
+    </form>
+</section>
+<script>
+function imagePreview() {
+  return {
+    init() {},
+  };
+}
+</script>
+{% endblock %}
