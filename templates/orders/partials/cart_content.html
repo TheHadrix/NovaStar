@@ -10,7 +10,7 @@
                       hx-post="{% url 'cart-update' item.product.id %}"
                       hx-target="#cart-shell"
                       hx-swap="innerHTML"
-                      hx-trigger="input changed delay:400ms from:input[name='quantity'], change from:input[name='quantity'], submit">
+                      hx-trigger="input changed delay:0ms from:input[name='quantity'], change from:input[name='quantity'], submit">
                     {% csrf_token %}
                     <input type="number" min="1" inputmode="numeric" pattern="[0-9]*" name="quantity" value="{{ item.quantity }}" aria-label="Quantity for {{ item.product.name }}">
                     <button type="submit">Update</button>
