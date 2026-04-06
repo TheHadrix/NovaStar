@@ -74,7 +74,7 @@ def _render_admin(request, template_name, page_title, page_kicker, **extra):
     return render(request, template_name, _panel_context(page_title, page_kicker, request.GET.get('period', '30'), **extra))
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_dashboard(request):
     return _render_admin(
         request,
@@ -87,7 +87,7 @@ def admin_dashboard(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_products(request):
     form = ProductAdminForm(request.POST or None, request.FILES or None, request=request)
     if request.method == 'POST' and form.is_valid():
@@ -104,7 +104,7 @@ def admin_products(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_product_edit(request, pk):
     product = get_object_or_404(Product.objects.prefetch_related('gallery_images', 'tags'), pk=pk)
     form = ProductAdminForm(request.POST or None, request.FILES or None, instance=product, request=request)
@@ -123,7 +123,7 @@ def admin_product_edit(request, pk):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_product_delete(request, pk):
     product = get_object_or_404(Product, pk=pk)
     if request.method == 'POST':
@@ -135,7 +135,7 @@ def admin_product_delete(request, pk):
     return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete product', 'Catalog management', object_label=product.name)
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_categories(request):
     form = CategoryAdminForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
@@ -153,7 +153,7 @@ def admin_categories(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_category_edit(request, pk):
     category = get_object_or_404(Category, pk=pk)
     form = CategoryAdminForm(request.POST or None, instance=category)
@@ -164,7 +164,7 @@ def admin_category_edit(request, pk):
     return _render_admin(request, 'dashboard/entity_form.html', 'Edit category', 'Taxonomy', form=form, object_label=category.name)
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_category_delete(request, pk):
     category = get_object_or_404(Category, pk=pk)
     if request.method == 'POST':
@@ -176,7 +176,7 @@ def admin_category_delete(request, pk):
     return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete category', 'Taxonomy', object_label=category.name)
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_orders(request):
     return _render_admin(
         request,
@@ -187,7 +187,7 @@ def admin_orders(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_order_detail(request, pk):
     order = get_object_or_404(Order.objects.select_related('user', 'coupon').prefetch_related('items', 'status_updates', 'payment_attempts'), pk=pk)
     form = OrderAdminForm(request.POST or None, instance=order)
@@ -209,7 +209,7 @@ def admin_order_detail(request, pk):
     return _render_admin(request, 'dashboard/order_detail.html', f'Order {order.order_number}', 'Fulfillment desk', order=order, form=form)
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_customers(request):
     return _render_admin(
         request,
@@ -220,7 +220,7 @@ def admin_customers(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_customer_edit(request, pk):
     customer = get_object_or_404(User, pk=pk)
     form = CustomerAdminForm(request.POST or None, instance=customer)
@@ -231,7 +231,7 @@ def admin_customer_edit(request, pk):
     return _render_admin(request, 'dashboard/entity_form.html', 'Edit customer', 'CRM', form=form, object_label=str(customer))
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_customer_delete(request, pk):
     customer = get_object_or_404(User, pk=pk)
     if request.user == customer:
@@ -244,7 +244,7 @@ def admin_customer_delete(request, pk):
     return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete customer', 'CRM', object_label=str(customer))
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_coupons(request):
     form = CouponAdminForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
@@ -261,7 +261,7 @@ def admin_coupons(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_coupon_edit(request, pk):
     coupon = get_object_or_404(Coupon, pk=pk)
     form = CouponAdminForm(request.POST or None, instance=coupon)
@@ -272,7 +272,7 @@ def admin_coupon_edit(request, pk):
     return _render_admin(request, 'dashboard/entity_form.html', 'Edit coupon', 'Promotions', form=form, object_label=coupon.code)
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_coupon_delete(request, pk):
     coupon = get_object_or_404(Coupon, pk=pk)
     if request.method == 'POST':
@@ -282,7 +282,7 @@ def admin_coupon_delete(request, pk):
     return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete coupon', 'Promotions', object_label=coupon.code)
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_reviews(request):
     return _render_admin(
         request,
@@ -293,7 +293,7 @@ def admin_reviews(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_review_toggle(request, pk):
     review = get_object_or_404(ProductReview.objects.select_related('product', 'user'), pk=pk)
     review.is_approved = not review.is_approved
@@ -304,7 +304,7 @@ def admin_review_toggle(request, pk):
     return redirect('admin-reviews')
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_review_delete(request, pk):
     review = get_object_or_404(ProductReview, pk=pk)
     review.delete()
@@ -314,7 +314,7 @@ def admin_review_delete(request, pk):
     return redirect('admin-reviews')
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_support(request):
     return _render_admin(
         request,
@@ -325,7 +325,7 @@ def admin_support(request):
     )
 
 
-@staff_member_required
+@staff_member_required(login_url='login')
 def admin_ticket_detail(request, pk):
     ticket = get_object_or_404(SupportTicket.objects.select_related('user', 'assigned_to').prefetch_related('replies__author'), pk=pk)
     form = SupportTicketAdminForm(request.POST or None, instance=ticket, prefix='ticket')
