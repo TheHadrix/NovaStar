@@ -12,8 +12,18 @@
                       hx-swap="innerHTML"
                       hx-trigger="input changed delay:0ms from:input[name='quantity'], change from:input[name='quantity'], submit">
                     {% csrf_token %}
-                    <input type="number" min="1" inputmode="numeric" pattern="[0-9]*" name="quantity" value="{{ item.quantity }}" aria-label="تعداد برای {{ item.product.name }}">
-                    <button type="submit">به‌روزرسانی</button>
+                    <div class="quantity-stepper" aria-label="کنترل تعداد {{ item.product.name }}">
+                        <button type="button" class="stepper-button" aria-label="کاهش تعداد {{ item.product.name }}"
+                                onclick="const form=this.form; const input=form.querySelector('input[name=quantity]'); const value=Math.max(1, Number(input.value||1)-1); input.value=value; input.dispatchEvent(new Event('change', {bubbles:true}));">
+                            -
+                        </button>
+                        <input type="number" min="1" inputmode="numeric" pattern="[0-9]*" name="quantity" value="{{ item.quantity }}" aria-label="تعداد برای {{ item.product.name }}">
+                        <span class="stepper-spinner" aria-hidden="true"></span>
+                        <button type="button" class="stepper-button" aria-label="افزایش تعداد {{ item.product.name }}"
+                                onclick="const form=this.form; const input=form.querySelector('input[name=quantity]'); const value=Number(input.value||1)+1; input.value=value; input.dispatchEvent(new Event('change', {bubbles:true}));">
+                            +
+                        </button>
+                    </div>
                 </form>
                 <strong>${{ item.total_price }}</strong>
                 <form action="{% url 'cart-remove' item.product.id %}" method="post"

@@ -45,7 +45,7 @@ def cart_update(request, product_id):
     form = CartUpdateForm(request.POST)
     if form.is_valid():
         cart.add(product, quantity=form.cleaned_data['quantity'], override=True)
-        messages.success(request, 'تعداد محصول به‌روزرسانی شد.')
+        # messages.success(request, 'تعداد محصول به‌روزرسانی شد.')
     return _render_cart_response(request) if getattr(request, 'htmx', False) else redirect('cart-detail')
 
 
