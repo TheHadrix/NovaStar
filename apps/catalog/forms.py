@@ -20,7 +20,7 @@ class ProductFilter(django_filters.FilterSet):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for name, field in self.form.fields.items():
-            if field.widget.input_type == 'checkbox':
+            if getattr(field.widget, 'input_type', None) == 'checkbox':
                 field.widget.attrs['class'] = 'form-check-input'
             else:
                 field.widget.attrs['class'] = 'form-control'

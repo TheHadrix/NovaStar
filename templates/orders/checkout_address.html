@@ -1,28 +1,28 @@
 {% extends 'base.html' %}
-{% block title %}Checkout - Address{% endblock %}
+{% block title %}تسویه حساب - آدرس{% endblock %}
 {% block content %}
-<section class="container page-head"><div><p class="eyebrow">Checkout</p><h1>Step 1 - Shipping details</h1></div></section>
+<section class="container page-head"><div><p class="eyebrow">تسویه حساب</p><h1>مرحله ۱ - مشخصات ارسال</h1></div></section>
 <section class="container checkout-grid">
     <div class="panel">
         <form method="post" class="stack-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">Continue to payment</button>
+            <button type="submit">ادامه به مرحله پرداخت</button>
         </form>
-        <p class="helper-text">Need a new address? Add one from your <a href="{% url 'account-addresses' %}">address book</a>.</p>
+        <p class="helper-text">آدرس جدید نیاز دارید؟ از بخش <a href="{% url 'account-addresses' %}">دفترچه آدرس</a> آن را اضافه کنید.</p>
     </div>
     <aside class="summary-card">
-        <h3>Coupon</h3>
+        <h3>کد تخفیف</h3>
         <form method="post" action="{% url 'apply-coupon' %}" class="stack-form">
             {% csrf_token %}
             {{ coupon_form.as_p }}
-            <button type="submit">Apply code</button>
+            <button type="submit">اعمال کد</button>
         </form>
         <hr>
-        <p>Subtotal <strong>${{ totals.subtotal }}</strong></p>
-        <p>Discount <strong>${{ totals.discount }}</strong></p>
-        <p>Shipping <strong>${{ totals.shipping }}</strong></p>
-        <p>Total <strong>${{ totals.total }}</strong></p>
+        <p>جمع جزء <strong>${{ totals.subtotal }}</strong></p>
+        <p>تخفیف <strong>${{ totals.discount }}</strong></p>
+        <p>هزینه ارسال <strong>${{ totals.shipping }}</strong></p>
+        <p>مبلغ نهایی <strong>${{ totals.total }}</strong></p>
     </aside>
 </section>
 {% endblock %}

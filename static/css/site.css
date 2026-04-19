@@ -54,6 +54,21 @@ button, .button {
     color: var(--accent);
 }
 
+.icon-button {
+    min-width: 54px;
+    min-height: 54px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(198, 93, 46, 0.18);
+}
+
+.icon-button span {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
 input, select, textarea {
     width: 100%;
     padding: 0.8rem 1rem;

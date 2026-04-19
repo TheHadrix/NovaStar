@@ -13,11 +13,11 @@
         {% endfor %}
     </div>
     <div class="panel">
-        <h3>Reply</h3>
+        <h3>پاسخ</h3>
         <form method="post" class="stack-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">Send reply</button>
+            <button type="submit">ارسال پاسخ</button>
         </form>
     </div>
 </section>

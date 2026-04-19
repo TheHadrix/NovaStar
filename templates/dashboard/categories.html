@@ -1,34 +1,34 @@
 {% extends 'dashboard/panel_base.html' %}
-{% block title %}Categories{% endblock %}
+{% block title %}دسته‌بندی‌ها{% endblock %}
 {% block panel_content %}
 <section class="panel-split">
     <div class="panel">
-        <h3>Create category</h3>
+        <h3>ایجاد دسته‌بندی</h3>
         <form method="post" class="stack-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">Save category</button>
+            <button type="submit">ذخیره دسته‌بندی</button>
         </form>
     </div>
     <div class="panel">
-        <h3>Category tree</h3>
+        <h3>درخت دسته‌بندی</h3>
         {% for category in categories %}
             <div class="list-row bordered" id="category-row-{{ category.pk }}">
                 <div>
                     <strong>{{ category.name }}</strong><br>
-                    <small>{{ category.parent.name|default:'Root' }}</small>
+                    <small>{{ category.parent.name|default:'ریشه' }}</small>
                 </div>
                 <span class="action-links">
-                    <a href="{% url 'admin-category-edit' category.pk %}">Edit</a>
-                    <button class="link-button" hx-post="{% url 'admin-category-delete' category.pk %}" hx-target="#category-row-{{ category.pk }}" hx-swap="outerHTML" hx-confirm="Delete {{ category.name }}?">Delete</button>
+                    <a href="{% url 'admin-category-edit' category.pk %}">ویرایش</a>
+                    <button class="link-button" hx-post="{% url 'admin-category-delete' category.pk %}" hx-target="#category-row-{{ category.pk }}" hx-swap="outerHTML" hx-confirm="{{ category.name }} حذف شود؟">حذف</button>
                 </span>
             </div>
-        {% empty %}<p>No categories yet.</p>{% endfor %}
-        <h3 class="top-gap">Popular tags</h3>
+        {% empty %}<p>هنوز دسته‌بندی‌ای ثبت نشده است.</p>{% endfor %}
+        <h3 class="top-gap">برچسب‌های محبوب</h3>
         <div class="tag-row">
             {% for tag in tag_cloud %}
                 <span>#{{ tag.name }} ({{ tag.product_count }})</span>
-            {% empty %}<p>No tags yet.</p>{% endfor %}
+            {% empty %}<p>هنوز برچسبی ثبت نشده است.</p>{% endfor %}
         </div>
     </div>
 </section>

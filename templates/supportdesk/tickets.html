@@ -1,23 +1,23 @@
 {% extends 'accounts/panel_base.html' %}
-{% block title %}Support tickets{% endblock %}
+{% block title %}تیکت‌های پشتیبانی{% endblock %}
 {% block panel_content %}
 <section class="panel-split">
     <div class="panel">
-        <h3>Create a ticket</h3>
+        <h3>ایجاد تیکت جدید</h3>
         <form method="post" class="stack-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">Submit ticket</button>
+            <button type="submit">ارسال تیکت</button>
         </form>
     </div>
     <div class="panel">
-        <h3>Your tickets</h3>
+        <h3>تیکت‌های شما</h3>
         {% for ticket in tickets %}
             <a class="order-row" href="{% url 'support-detail' ticket.pk %}">
                 <span>{{ ticket.subject }}</span>
                 <strong>{{ ticket.status }}</strong>
             </a>
-        {% empty %}<p>No tickets created yet.</p>{% endfor %}
+        {% empty %}<p>هنوز تیکتی ایجاد نکرده‌اید.</p>{% endfor %}
     </div>
 </section>
 {% endblock %}

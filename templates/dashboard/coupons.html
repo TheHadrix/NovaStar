@@ -1,19 +1,19 @@
 {% extends 'dashboard/panel_base.html' %}
-{% block title %}Coupons{% endblock %}
+{% block title %}کدهای تخفیف{% endblock %}
 {% block panel_content %}
 <section class="panel-split">
     <div class="panel">
-        <h3>Create coupon</h3>
+        <h3>ایجاد کد تخفیف</h3>
         <form method="post" class="stack-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">Save coupon</button>
+            <button type="submit">ذخیره کد تخفیف</button>
         </form>
     </div>
     <div class="panel">
         <div class="table-shell">
             <table class="data-table">
-                <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Usage</th><th>Expires</th><th>Actions</th></tr></thead>
+                <thead><tr><th>کد</th><th>نوع</th><th>مقدار</th><th>استفاده</th><th>انقضا</th><th>عملیات</th></tr></thead>
                 <tbody>
                     {% for coupon in coupons %}
                         <tr>
@@ -23,11 +23,11 @@
                             <td>{{ coupon.used_count }}/{{ coupon.usage_limit }}</td>
                             <td>{{ coupon.valid_to|date:'M d, Y H:i' }}</td>
                             <td class="action-links">
-                                <a href="{% url 'admin-coupon-edit' coupon.pk %}">Edit</a>
-                                <a href="{% url 'admin-coupon-delete' coupon.pk %}">Delete</a>
+                                <a href="{% url 'admin-coupon-edit' coupon.pk %}">ویرایش</a>
+                                <a href="{% url 'admin-coupon-delete' coupon.pk %}">حذف</a>
                             </td>
                         </tr>
-                    {% empty %}<tr><td colspan="6">No coupons yet.</td></tr>{% endfor %}
+                    {% empty %}<tr><td colspan="6">هنوز کد تخفیفی ثبت نشده است.</td></tr>{% endfor %}
                 </tbody>
             </table>
         </div>

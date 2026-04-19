@@ -1,7 +1,7 @@
 {% extends 'dashboard/panel_base.html' %}
 {% block panel_content %}
 <section class="panel narrow-panel">
-    <p class="eyebrow">Editing</p>
+    <p class="eyebrow">ویرایش</p>
     <h3>{{ object_label }}</h3>
     <form method="post" enctype="multipart/form-data" class="stack-form" x-data="imagePreview()">
         {% csrf_token %}
@@ -9,13 +9,13 @@
         {% if gallery_images %}
             <div class="preview-grid">
                 {% for image in gallery_images %}
-                    <div class="preview-card"><small>Gallery</small><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:object_label }}"></div>
+                    <div class="preview-card"><small>گالری</small><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:object_label }}"></div>
                 {% endfor %}
             </div>
         {% endif %}
         <div class="action-links top-gap">
-            <button type="submit">Save changes</button>
-            <a href="javascript:history.back()">Cancel</a>
+            <button type="submit">ذخیره تغییرات</button>
+            <a href="javascript:history.back()">انصراف</a>
         </div>
     </form>
 </section>

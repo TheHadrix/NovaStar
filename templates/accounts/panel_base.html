@@ -3,16 +3,16 @@
 <section class="container panel-shell">
     <aside class="panel-sidebar customer-sidebar">
         <div class="panel-brand">
-            <p class="eyebrow">Customer panel</p>
+            <p class="eyebrow">پنل کاربری</p>
             <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
         </div>
         <nav class="panel-nav">
-            <a href="{% url 'account-dashboard' %}" class="{% if request.resolver_match.url_name == 'account-dashboard' %}active{% endif %}">Overview</a>
-            <a href="{% url 'account-orders' %}" class="{% if request.resolver_match.url_name == 'account-orders' %}active{% endif %}">Orders</a>
-            <a href="{% url 'wishlist' %}" class="{% if request.resolver_match.url_name == 'wishlist' %}active{% endif %}">Wishlist</a>
-            <a href="{% url 'account-addresses' %}" class="{% if request.resolver_match.url_name == 'account-addresses' %}active{% endif %}">Addresses</a>
-            <a href="{% url 'account-profile' %}" class="{% if request.resolver_match.url_name == 'account-profile' %}active{% endif %}">Profile</a>
-            <a href="{% url 'support-list' %}" class="{% if request.resolver_match.url_name == 'support-list' or request.resolver_match.url_name == 'support-detail' %}active{% endif %}">Support</a>
+            <a href="{% url 'account-dashboard' %}" class="{% if request.resolver_match.url_name == 'account-dashboard' %}active{% endif %}">نمای کلی</a>
+            <a href="{% url 'account-orders' %}" class="{% if request.resolver_match.url_name == 'account-orders' %}active{% endif %}">سفارش‌ها</a>
+            <a href="{% url 'wishlist' %}" class="{% if request.resolver_match.url_name == 'wishlist' %}active{% endif %}">علاقه‌مندی‌ها</a>
+            <a href="{% url 'account-addresses' %}" class="{% if request.resolver_match.url_name == 'account-addresses' %}active{% endif %}">آدرس‌ها</a>
+            <a href="{% url 'account-profile' %}" class="{% if request.resolver_match.url_name == 'account-profile' %}active{% endif %}">پروفایل</a>
+            <a href="{% url 'support-list' %}" class="{% if request.resolver_match.url_name == 'support-list' or request.resolver_match.url_name == 'support-detail' %}active{% endif %}">پشتیبانی</a>
         </nav>
     </aside>
     <div class="panel-main">

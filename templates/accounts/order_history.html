@@ -1,8 +1,8 @@
 {% extends 'accounts/panel_base.html' %}
-{% block title %}Orders{% endblock %}
+{% block title %}سفارش‌ها{% endblock %}
 {% block panel_content %}
 <section class="panel">
-    <h3>Order history</h3>
+    <h3>تاریخچه سفارش‌ها</h3>
     {% for order in orders %}
         <a class="order-row" href="{% url 'account-order-detail' order.order_number %}">
             <span>{{ order.order_number }}</span>
@@ -10,6 +10,6 @@
             <strong>{{ order.status }}</strong>
             <strong>${{ order.total_amount }}</strong>
         </a>
-    {% empty %}<p>No orders placed yet.</p>{% endfor %}
+    {% empty %}<p>هنوز سفارشی ثبت نشده است.</p>{% endfor %}
 </section>
 {% endblock %}

@@ -1,15 +1,15 @@
 {% extends 'accounts/panel_base.html' %}
-{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block title %}سفارش {{ order.order_number }}{% endblock %}
 {% block panel_content %}
 <section class="panel-split">
     <div class="panel">
-        <h3>Items</h3>
+        <h3>اقلام سفارش</h3>
         {% for item in order.items.all %}
             <div class="list-row bordered"><span>{{ item.product_name }} x {{ item.quantity }}</span><strong>${{ item.line_total }}</strong></div>
         {% endfor %}
     </div>
     <div class="panel">
-        <h3>Tracking</h3>
+        <h3>پیگیری سفارش</h3>
         {% include 'orders/partials/status_timeline.html' with order=order %}
     </div>
 </section>

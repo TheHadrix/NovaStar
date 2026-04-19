@@ -1,12 +1,14 @@
 {% extends 'accounts/panel_base.html' %}
-{% block title %}Wishlist{% endblock %}
+{% block title %}علاقه‌مندی‌ها{% endblock %}
 {% block panel_content %}
 <section class="panel">
-    <h3>Saved for later</h3>
-    <div class="product-grid">
+    <h3>ذخیره‌شده برای بعد</h3>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-4">
         {% for item in items %}
-            {% include 'includes/product_card.html' with product=item.product %}
-        {% empty %}<p>Your wishlist is empty.</p>{% endfor %}
+            <div class="col">
+                {% include 'includes/product_card.html' with product=item.product %}
+            </div>
+        {% empty %}<p>لیست علاقه‌مندی‌های شما خالی است.</p>{% endfor %}
     </div>
 </section>
 {% endblock %}

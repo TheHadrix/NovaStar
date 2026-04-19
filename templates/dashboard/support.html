@@ -1,5 +1,5 @@
 {% extends 'dashboard/panel_base.html' %}
-{% block title %}Support{% endblock %}
+{% block title %}پشتیبانی{% endblock %}
 {% block panel_content %}
 <section class="panel">
     {% for ticket in tickets %}
@@ -7,8 +7,8 @@
             <div class="list-row"><strong>{{ ticket.subject }}</strong><span class="badge">{{ ticket.status }}</span></div>
             <p>{{ ticket.user }}{% if ticket.assigned_to %} -> {{ ticket.assigned_to }}{% endif %}</p>
             <p>{{ ticket.message }}</p>
-            <div class="list-row top-gap"><small>{{ ticket.replies.count }} replies</small><a href="{% url 'admin-ticket-detail' ticket.pk %}">Open ticket</a></div>
+            <div class="list-row top-gap"><small>{{ ticket.replies.count }} پاسخ</small><a href="{% url 'admin-ticket-detail' ticket.pk %}">باز کردن تیکت</a></div>
         </article>
-    {% empty %}<p>No support tickets yet.</p>{% endfor %}
+    {% empty %}<p>هنوز تیکت پشتیبانی ثبت نشده است.</p>{% endfor %}
 </section>
 {% endblock %}

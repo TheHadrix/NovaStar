@@ -1,27 +1,27 @@
 {% extends 'dashboard/panel_base.html' %}
-{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block title %}سفارش {{ order.order_number }}{% endblock %}
 {% block panel_content %}
 <section class="panel-split">
     <div class="panel">
-        <h3>Order controls</h3>
+        <h3>کنترل سفارش</h3>
         <form method="post" class="stack-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit" name="save_order">Save order</button>
-            <button type="submit" name="action" value="refund" class="button ghost">Mark refunded</button>
+            <button type="submit" name="save_order">ذخیره سفارش</button>
+            <button type="submit" name="action" value="refund" class="button ghost">ثبت بازپرداخت</button>
         </form>
     </div>
     <div class="panel">
-        <h3>Order snapshot</h3>
-        <p><strong>Customer:</strong> {{ order.user }}</p>
-        <p><strong>Total:</strong> ${{ order.total_amount }}</p>
-        <p><strong>Shipping:</strong></p>
+        <h3>نمای سفارش</h3>
+        <p><strong>مشتری:</strong> {{ order.user }}</p>
+        <p><strong>مجموع:</strong> ${{ order.total_amount }}</p>
+        <p><strong>آدرس ارسال:</strong></p>
         <pre class="address-preview">{{ order.shipping_address_snapshot }}</pre>
-        <h3 class="top-gap">Items</h3>
+        <h3 class="top-gap">اقلام</h3>
         {% for item in order.items.all %}
             <div class="list-row bordered"><span>{{ item.product_name }} x {{ item.quantity }}</span><strong>${{ item.line_total }}</strong></div>
         {% endfor %}
-        <h3 class="top-gap">Timeline</h3>
+        <h3 class="top-gap">روند وضعیت</h3>
         {% include 'orders/partials/status_timeline.html' with order=order %}
     </div>
 </section>

@@ -1,10 +1,10 @@
 {% extends 'dashboard/panel_base.html' %}
-{% block title %}Orders{% endblock %}
+{% block title %}سفارش‌ها{% endblock %}
 {% block panel_content %}
 <section class="panel">
     <div class="table-shell">
         <table class="data-table">
-            <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Payment</th><th>Total</th><th>Coupon</th><th></th></tr></thead>
+            <thead><tr><th>سفارش</th><th>مشتری</th><th>وضعیت</th><th>پرداخت</th><th>مجموع</th><th>کوپن</th><th></th></tr></thead>
             <tbody>
                 {% for order in orders %}
                     <tr>
@@ -14,9 +14,9 @@
                         <td><span class="badge {% if order.payment_status == 'paid' %}success{% endif %}">{{ order.payment_status }}</span></td>
                         <td>${{ order.total_amount }}</td>
                         <td>{{ order.coupon.code|default:'-' }}</td>
-                        <td class="action-links"><a href="{% url 'admin-order-detail' order.pk %}">Open</a></td>
+                        <td class="action-links"><a href="{% url 'admin-order-detail' order.pk %}">باز کردن</a></td>
                     </tr>
-                {% empty %}<tr><td colspan="7">No orders yet.</td></tr>{% endfor %}
+                {% empty %}<tr><td colspan="7">هنوز سفارشی ثبت نشده است.</td></tr>{% endfor %}
             </tbody>
         </table>
     </div>

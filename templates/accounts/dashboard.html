@@ -1,26 +1,26 @@
 {% extends 'accounts/panel_base.html' %}
-{% block title %}My dashboard{% endblock %}
+{% block title %}داشبورد من{% endblock %}
 {% block panel_content %}
 <section class="panel-card-grid">
-    <div class="stat-card accent"><span>Total orders</span><strong>{{ stats.total_orders|default:0 }}</strong></div>
-    <div class="stat-card accent"><span>Total spent</span><strong>${{ stats.total_spent|default:0 }}</strong></div>
-    <div class="stat-card accent"><span>Wishlist items</span><strong>{{ wishlist_count }}</strong></div>
-    <div class="stat-card accent"><span>Tickets</span><strong>{{ ticket_count }}</strong></div>
+    <div class="stat-card accent"><span>کل سفارش‌ها</span><strong>{{ stats.total_orders|default:0 }}</strong></div>
+    <div class="stat-card accent"><span>مجموع خرید</span><strong>${{ stats.total_spent|default:0 }}</strong></div>
+    <div class="stat-card accent"><span>محصولات علاقه‌مندی</span><strong>{{ wishlist_count }}</strong></div>
+    <div class="stat-card accent"><span>تیکت‌ها</span><strong>{{ ticket_count }}</strong></div>
 </section>
 <section class="panel-split">
     <div class="panel">
-        <h3>Recent orders</h3>
+        <h3>سفارش‌های اخیر</h3>
         {% for order in orders %}
             <a class="list-row bordered" href="{% url 'account-order-detail' order.order_number %}"><span>{{ order.order_number }}</span><strong>{{ order.status }}</strong></a>
-        {% empty %}<p>No orders yet.</p>{% endfor %}
+        {% empty %}<p>هنوز سفارشی ثبت نشده است.</p>{% endfor %}
     </div>
     <div class="panel">
-        <h3>Quick actions</h3>
+        <h3>دسترسی سریع</h3>
         <div class="stack-links dashboard-links">
-            <a href="{% url 'product-list' %}">Continue shopping</a>
-            <a href="{% url 'account-addresses' %}">Manage addresses</a>
-            <a href="{% url 'wishlist' %}">Open wishlist</a>
-            <a href="{% url 'support-list' %}">Create support ticket</a>
+            <a href="{% url 'product-list' %}">ادامه خرید</a>
+            <a href="{% url 'account-addresses' %}">مدیریت آدرس‌ها</a>
+            <a href="{% url 'wishlist' %}">مشاهده علاقه‌مندی‌ها</a>
+            <a href="{% url 'support-list' %}">ایجاد تیکت پشتیبانی</a>
         </div>
     </div>
 </section>

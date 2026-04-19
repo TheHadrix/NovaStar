@@ -15,7 +15,7 @@ def ticket_list(request):
         ticket = form.save(commit=False)
         ticket.user = request.user
         ticket.save()
-        messages.success(request, 'Support ticket created.')
+        messages.success(request, 'تیکت پشتیبانی ایجاد شد.')
         return redirect('support-list')
     tickets = SupportTicket.objects.filter(user=request.user)
     return render(request, 'supportdesk/tickets.html', {'form': form, 'tickets': tickets})
@@ -33,6 +33,6 @@ def ticket_detail(request, pk):
         if ticket.status == 'open':
             ticket.status = 'in_progress'
             ticket.save(update_fields=['status'])
-        messages.success(request, 'Reply sent.')
+        messages.success(request, 'پاسخ شما ارسال شد.')
         return redirect('support-detail', pk=ticket.pk)
     return render(request, 'supportdesk/ticket_detail.html', {'ticket': ticket, 'form': form})

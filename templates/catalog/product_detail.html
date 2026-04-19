@@ -39,7 +39,9 @@
                     <button type="submit" name="add_to_cart">افزودن به سبد خرید</button>
                 </form>
                 {% if request.user.is_authenticated %}
-                    <a class="button ghost text-center" href="{% url 'wishlist-toggle' product.id %}">افزودن یا حذف از علاقه‌مندی‌ها</a>
+                    <a class="button ghost icon-button align-self-start" href="{% url 'wishlist-toggle' product.id %}" aria-label="ذخیره در علاقه‌مندی‌ها" title="ذخیره در علاقه‌مندی‌ها">
+                        <span aria-hidden="true">🔖</span>
+                    </a>
                 {% endif %}
             </div>
         </div>

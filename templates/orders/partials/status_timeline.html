@@ -1,4 +1,4 @@
-<h3>Status timeline</h3>
+<h3>روند وضعیت سفارش</h3>
 {% for update in order.status_updates.all %}
     <div class="timeline-item">
         <strong>{{ update.status }}</strong>
@@ -6,5 +6,5 @@
         <small>{{ update.created_at }}</small>
     </div>
 {% empty %}
-    <p>No status updates yet.</p>
+    <p>هنوز به‌روزرسانی وضعیتی ثبت نشده است.</p>
 {% endfor %}

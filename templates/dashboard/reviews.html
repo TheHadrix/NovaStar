@@ -1,9 +1,9 @@
 {% extends 'dashboard/panel_base.html' %}
-{% block title %}Reviews{% endblock %}
+{% block title %}دیدگاه‌ها{% endblock %}
 {% block panel_content %}
 <section class="panel">
     {% for review in reviews %}
         {% include 'dashboard/partials/review_card.html' with review=review %}
-    {% empty %}<p>No reviews yet.</p>{% endfor %}
+    {% empty %}<p>هنوز دیدگاهی ثبت نشده است.</p>{% endfor %}
 </section>
 {% endblock %}

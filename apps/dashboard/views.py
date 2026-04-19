@@ -36,10 +36,10 @@ def _admin_base_context(period='30'):
         paid_orders.annotate(month=TruncMonth('created_at')).values('month').annotate(total=Sum('total_amount')).order_by('month')
     )
     traffic_series = [
-        {'label': 'Homepage', 'visits': 1540},
-        {'label': 'Catalog', 'visits': 1220},
-        {'label': 'Checkout', 'visits': 410},
-        {'label': 'Support', 'visits': 175},
+        {'label': 'صفحه اصلی', 'visits': 1540},
+        {'label': 'فروشگاه', 'visits': 1220},
+        {'label': 'تسویه حساب', 'visits': 410},
+        {'label': 'پشتیبانی', 'visits': 175},
     ]
     return {
         'period': period,
@@ -79,8 +79,8 @@ def admin_dashboard(request):
     return _render_admin(
         request,
         'dashboard/admin_dashboard.html',
-        'Overview',
-        'Operations',
+        'نمای کلی',
+        'عملیات',
         best_sellers=Product.objects.annotate(quantity_sold=Sum('order_items__quantity')).order_by('-quantity_sold')[:6],
         recent_orders=Order.objects.select_related('user')[:8],
         support_tickets=SupportTicket.objects.select_related('user')[:6],
@@ -92,13 +92,13 @@ def admin_products(request):
     form = ProductAdminForm(request.POST or None, request.FILES or None, request=request)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Product created.')
+        messages.success(request, 'محصول ایجاد شد.')
         return redirect('admin-products')
     return _render_admin(
         request,
         'dashboard/products.html',
-        'Products',
-        'Catalog management',
+        'محصولات',
+        'مدیریت فروشگاه',
         products=Product.objects.select_related('category').prefetch_related('tags', 'gallery_images').order_by('-created_at'),
         form=form,
     )
@@ -110,13 +110,13 @@ def admin_product_edit(request, pk):
     form = ProductAdminForm(request.POST or None, request.FILES or None, instance=product, request=request)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Product updated.')
+        messages.success(request, 'محصول به‌روزرسانی شد.')
         return redirect('admin-products')
     return _render_admin(
         request,
         'dashboard/entity_form.html',
-        'Edit product',
-        'Catalog management',
+        'ویرایش محصول',
+        'مدیریت فروشگاه',
         form=form,
         object_label=product.name,
         gallery_images=product.gallery_images.all(),
@@ -130,9 +130,9 @@ def admin_product_delete(request, pk):
         product.delete()
         if getattr(request, 'htmx', False):
             return HttpResponse('')
-        messages.success(request, 'Product deleted.')
+        messages.success(request, 'محصول حذف شد.')
         return redirect('admin-products')
-    return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete product', 'Catalog management', object_label=product.name)
+    return _render_admin(request, 'dashboard/confirm_delete.html', 'حذف محصول', 'مدیریت فروشگاه', object_label=product.name)
 
 
 @staff_member_required(login_url='login')
@@ -140,13 +140,13 @@ def admin_categories(request):
     form = CategoryAdminForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Category saved.')
+        messages.success(request, 'دسته‌بندی ذخیره شد.')
         return redirect('admin-categories')
     return _render_admin(
         request,
         'dashboard/categories.html',
-        'Categories & tags',
-        'Taxonomy',
+        'دسته‌بندی‌ها و برچسب‌ها',
+        'ساختار فروشگاه',
         categories=Category.objects.select_related('parent').all(),
         tag_cloud=Tag.objects.annotate(product_count=Count('taggit_taggeditem_items')).order_by('-product_count', 'name')[:25],
         form=form,
@@ -159,9 +159,9 @@ def admin_category_edit(request, pk):
     form = CategoryAdminForm(request.POST or None, instance=category)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Category updated.')
+        messages.success(request, 'دسته‌بندی به‌روزرسانی شد.')
         return redirect('admin-categories')
-    return _render_admin(request, 'dashboard/entity_form.html', 'Edit category', 'Taxonomy', form=form, object_label=category.name)
+    return _render_admin(request, 'dashboard/entity_form.html', 'ویرایش دسته‌بندی', 'ساختار فروشگاه', form=form, object_label=category.name)
 
 
 @staff_member_required(login_url='login')
@@ -171,9 +171,9 @@ def admin_category_delete(request, pk):
         category.delete()
         if getattr(request, 'htmx', False):
             return HttpResponse('')
-        messages.success(request, 'Category deleted.')
+        messages.success(request, 'دسته‌بندی حذف شد.')
         return redirect('admin-categories')
-    return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete category', 'Taxonomy', object_label=category.name)
+    return _render_admin(request, 'dashboard/confirm_delete.html', 'حذف دسته‌بندی', 'ساختار فروشگاه', object_label=category.name)
 
 
 @staff_member_required(login_url='login')
@@ -181,8 +181,8 @@ def admin_orders(request):
     return _render_admin(
         request,
         'dashboard/orders.html',
-        'Orders',
-        'Fulfillment desk',
+        'سفارش‌ها',
+        'مدیریت سفارش',
         orders=Order.objects.select_related('user', 'coupon').prefetch_related('items', 'status_updates').order_by('-created_at'),
     )
 
@@ -194,19 +194,19 @@ def admin_order_detail(request, pk):
     if request.method == 'POST' and form.is_valid():
         previous_status = order.status
         order = form.save()
-        note = form.cleaned_data.get('status_note') or 'Order updated from admin panel.'
+        note = form.cleaned_data.get('status_note') or 'سفارش از پنل مدیریت به‌روزرسانی شد.'
         if previous_status != order.status or note:
             OrderStatusUpdate.objects.create(order=order, status=order.status, note=note)
         if request.POST.get('action') == 'refund':
             order.status = 'refunded'
             order.payment_status = 'refunded'
             order.save(update_fields=['status', 'payment_status', 'updated_at'])
-            OrderStatusUpdate.objects.create(order=order, status='refunded', note='Refund issued from admin panel.')
-            messages.success(request, 'Refund marked successfully.')
+            OrderStatusUpdate.objects.create(order=order, status='refunded', note='بازپرداخت از پنل مدیریت ثبت شد.')
+            messages.success(request, 'بازپرداخت با موفقیت ثبت شد.')
         else:
-            messages.success(request, 'Order updated.')
+            messages.success(request, 'سفارش به‌روزرسانی شد.')
         return redirect('admin-order-detail', pk=order.pk)
-    return _render_admin(request, 'dashboard/order_detail.html', f'Order {order.order_number}', 'Fulfillment desk', order=order, form=form)
+    return _render_admin(request, 'dashboard/order_detail.html', f'سفارش {order.order_number}', 'مدیریت سفارش', order=order, form=form)
 
 
 @staff_member_required(login_url='login')
@@ -214,7 +214,7 @@ def admin_customers(request):
     return _render_admin(
         request,
         'dashboard/customers.html',
-        'Customers',
+        'مشتریان',
         'CRM',
         customers=User.objects.annotate(order_count=Count('orders')).order_by('-date_joined'),
     )
@@ -226,22 +226,22 @@ def admin_customer_edit(request, pk):
     form = CustomerAdminForm(request.POST or None, instance=customer)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Customer profile updated.')
+        messages.success(request, 'پروفایل مشتری به‌روزرسانی شد.')
         return redirect('admin-customers')
-    return _render_admin(request, 'dashboard/entity_form.html', 'Edit customer', 'CRM', form=form, object_label=str(customer))
+    return _render_admin(request, 'dashboard/entity_form.html', 'ویرایش مشتری', 'CRM', form=form, object_label=str(customer))
 
 
 @staff_member_required(login_url='login')
 def admin_customer_delete(request, pk):
     customer = get_object_or_404(User, pk=pk)
     if request.user == customer:
-        messages.error(request, 'You cannot delete your own account from this panel.')
+        messages.error(request, 'نمی‌توانید حساب کاربری خودتان را از این پنل حذف کنید.')
         return redirect('admin-customers')
     if request.method == 'POST':
         customer.delete()
-        messages.success(request, 'Customer deleted.')
+        messages.success(request, 'مشتری حذف شد.')
         return redirect('admin-customers')
-    return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete customer', 'CRM', object_label=str(customer))
+    return _render_admin(request, 'dashboard/confirm_delete.html', 'حذف مشتری', 'CRM', object_label=str(customer))
 
 
 @staff_member_required(login_url='login')
@@ -249,13 +249,13 @@ def admin_coupons(request):
     form = CouponAdminForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Coupon saved.')
+        messages.success(request, 'کد تخفیف ذخیره شد.')
         return redirect('admin-coupons')
     return _render_admin(
         request,
         'dashboard/coupons.html',
-        'Discount codes',
-        'Promotions',
+        'کدهای تخفیف',
+        'پروموشن',
         coupons=Coupon.objects.order_by('-valid_to'),
         form=form,
     )
@@ -267,9 +267,9 @@ def admin_coupon_edit(request, pk):
     form = CouponAdminForm(request.POST or None, instance=coupon)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Coupon updated.')
+        messages.success(request, 'کد تخفیف به‌روزرسانی شد.')
         return redirect('admin-coupons')
-    return _render_admin(request, 'dashboard/entity_form.html', 'Edit coupon', 'Promotions', form=form, object_label=coupon.code)
+    return _render_admin(request, 'dashboard/entity_form.html', 'ویرایش کد تخفیف', 'پروموشن', form=form, object_label=coupon.code)
 
 
 @staff_member_required(login_url='login')
@@ -277,9 +277,9 @@ def admin_coupon_delete(request, pk):
     coupon = get_object_or_404(Coupon, pk=pk)
     if request.method == 'POST':
         coupon.delete()
-        messages.success(request, 'Coupon deleted.')
+        messages.success(request, 'کد تخفیف حذف شد.')
         return redirect('admin-coupons')
-    return _render_admin(request, 'dashboard/confirm_delete.html', 'Delete coupon', 'Promotions', object_label=coupon.code)
+    return _render_admin(request, 'dashboard/confirm_delete.html', 'حذف کد تخفیف', 'پروموشن', object_label=coupon.code)
 
 
 @staff_member_required(login_url='login')
@@ -287,8 +287,8 @@ def admin_reviews(request):
     return _render_admin(
         request,
         'dashboard/reviews.html',
-        'Reviews',
-        'Moderation queue',
+        'دیدگاه‌ها',
+        'صف بررسی',
         reviews=ProductReview.objects.select_related('product', 'user').order_by('-created_at'),
     )
 
@@ -300,7 +300,7 @@ def admin_review_toggle(request, pk):
     review.save(update_fields=['is_approved'])
     if getattr(request, 'htmx', False):
         return render(request, 'dashboard/partials/review_card.html', {'review': review})
-    messages.success(request, 'Review moderation status updated.')
+    messages.success(request, 'وضعیت بررسی دیدگاه به‌روزرسانی شد.')
     return redirect('admin-reviews')
 
 
@@ -310,7 +310,7 @@ def admin_review_delete(request, pk):
     review.delete()
     if getattr(request, 'htmx', False):
         return HttpResponse('')
-    messages.success(request, 'Review deleted.')
+    messages.success(request, 'دیدگاه حذف شد.')
     return redirect('admin-reviews')
 
 
@@ -319,8 +319,8 @@ def admin_support(request):
     return _render_admin(
         request,
         'dashboard/support.html',
-        'Support tickets',
-        'Customer care',
+        'تیکت‌های پشتیبانی',
+        'خدمات مشتری',
         tickets=SupportTicket.objects.select_related('user', 'assigned_to').prefetch_related('replies').order_by('-created_at'),
     )
 
@@ -333,7 +333,7 @@ def admin_ticket_detail(request, pk):
     if request.method == 'POST':
         if 'save_ticket' in request.POST and form.is_valid():
             form.save()
-            messages.success(request, 'Ticket updated.')
+            messages.success(request, 'تیکت به‌روزرسانی شد.')
             return redirect('admin-ticket-detail', pk=ticket.pk)
         if 'send_reply' in request.POST and reply_form.is_valid():
             reply = reply_form.save(commit=False)
@@ -343,13 +343,13 @@ def admin_ticket_detail(request, pk):
             if ticket.status == 'open':
                 ticket.status = 'in_progress'
                 ticket.save(update_fields=['status', 'updated_at'])
-            messages.success(request, 'Reply sent to ticket.')
+            messages.success(request, 'پاسخ برای تیکت ارسال شد.')
             return redirect('admin-ticket-detail', pk=ticket.pk)
     return _render_admin(
         request,
         'dashboard/ticket_detail.html',
-        f'Ticket #{ticket.pk}',
-        'Customer care',
+        f'تیکت #{ticket.pk}',
+        'خدمات مشتری',
         ticket=ticket,
         form=form,
         reply_form=reply_form,

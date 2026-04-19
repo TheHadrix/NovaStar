@@ -1,13 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Create account{% endblock %}
+{% block title %}ایجاد حساب{% endblock %}
 {% block content %}
 <section class="container narrow panel auth-panel">
-    <h1>Create your account</h1>
-    <p class="helper-text">Start with just your username, phone number, and password. You can complete the rest later.</p>
+    <p class="eyebrow">ثبت نام</p>
+    <h1>حساب کاربری خود را بسازید</h1>
+    <p class="helper-text">فقط با نام کاربری، شماره موبایل و رمز عبور شروع کنید. اطلاعات دیگر را بعدا هم می‌توانید تکمیل کنید.</p>
     <form method="post" class="stack-form">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Create account</button>
+        <button type="submit">ایجاد حساب کاربری</button>
     </form>
 </section>
 {% endblock %}

@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
-{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block title %}سفارش {{ order.order_number }}{% endblock %}
 {% block content %}
-<section class="container page-head"><div><p class="eyebrow">Order complete</p><h1>{{ order.order_number }}</h1></div></section>
+<section class="container page-head"><div><p class="eyebrow">ثبت سفارش</p><h1>{{ order.order_number }}</h1></div></section>
 <section class="container checkout-grid">
     <div class="panel">
-        <p>Status: <strong>{{ order.status }}</strong></p>
-        <p>Payment: <strong>{{ order.payment_status }}</strong></p>
-        <p>Total charged: <strong>${{ order.total_amount }}</strong></p>
-        <a class="button primary" href="{% url 'account-order-detail' order.order_number %}">View full order</a>
+        <p>وضعیت سفارش: <strong>{{ order.status }}</strong></p>
+        <p>وضعیت پرداخت: <strong>{{ order.payment_status }}</strong></p>
+        <p>مبلغ پرداخت‌شده: <strong>${{ order.total_amount }}</strong></p>
+        <a class="button primary" href="{% url 'account-order-detail' order.order_number %}">مشاهده جزییات سفارش</a>
     </div>
     <aside class="summary-card" hx-get="{% url 'order-tracking-partial' order.order_number %}" hx-trigger="load, every 30s" hx-swap="innerHTML">
-        Loading status timeline...
+        در حال بارگذاری وضعیت سفارش...
     </aside>
 </section>
 {% endblock %}

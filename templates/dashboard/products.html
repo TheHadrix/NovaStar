@@ -1,46 +1,46 @@
 {% extends 'dashboard/panel_base.html' %}
-{% block title %}Products{% endblock %}
+{% block title %}محصولات{% endblock %}
 {% block panel_content %}
 <section class="panel-split admin-grid-wide">
     <div class="panel">
-        <div class="list-row heading-row"><h3>Add product</h3><span class="badge">Quick create</span></div>
+        <div class="list-row heading-row"><h3>افزودن محصول</h3><span class="badge">ایجاد سریع</span></div>
         <form method="post" enctype="multipart/form-data" class="stack-form" x-data="imagePreview()">
             {% csrf_token %}
             {{ form.as_p }}
             <div class="preview-grid" x-show="featuredPreview || galleryPreviews.length">
                 <template x-if="featuredPreview">
-                    <div class="preview-card"><small>Cover</small><img :src="featuredPreview" alt="Preview"></div>
+                    <div class="preview-card"><small>کاور</small><img :src="featuredPreview" alt="پیش‌نمایش"></div>
                 </template>
                 <template x-for="preview in galleryPreviews" :key="preview">
-                    <div class="preview-card"><small>Gallery</small><img :src="preview" alt="Gallery preview"></div>
+                    <div class="preview-card"><small>گالری</small><img :src="preview" alt="پیش‌نمایش گالری"></div>
                 </template>
             </div>
-            <button type="submit">Create product</button>
+            <button type="submit">ایجاد محصول</button>
         </form>
     </div>
-    <div class="panel">
-        <div class="list-row heading-row"><h3>Catalog inventory</h3><span class="badge">{{ products|length }} products</span></div>
+    <div class="panel w-100">
+        <div class="list-row heading-row"><h3>موجودی فروشگاه</h3><span class="badge">{{ products|length }} محصول</span></div>
         <div class="table-shell">
             <table class="data-table">
-                <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Inventory</th><th>Status</th><th>Actions</th></tr></thead>
+                <thead><tr><th>نام</th><th>دسته‌بندی</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th>عملیات</th></tr></thead>
                 <tbody>
                     {% for product in products %}
                         <tr id="product-row-{{ product.pk }}">
                             <td>
                                 <strong>{{ product.name }}</strong><br>
-                                <small>{% for tag in product.tags.all %}#{{ tag.name }} {% empty %}No tags{% endfor %}</small>
+                                <small>{% for tag in product.tags.all %}#{{ tag.name }} {% empty %}بدون برچسب{% endfor %}</small>
                             </td>
                             <td>{{ product.category.name|default:'-' }}</td>
                             <td>${{ product.price }}</td>
                             <td>{{ product.inventory }}</td>
                             <td><span class="badge {% if product.status == 'active' %}success{% endif %}">{{ product.status }}</span></td>
                             <td class="action-links">
-                                <a href="{% url 'admin-product-edit' product.pk %}">Edit</a>
-                                <button class="link-button" hx-post="{% url 'admin-product-delete' product.pk %}" hx-target="#product-row-{{ product.pk }}" hx-swap="outerHTML" hx-confirm="Delete {{ product.name }}?">Delete</button>
+                                <a href="{% url 'admin-product-edit' product.pk %}">ویرایش</a>
+                                <button class="link-button" hx-post="{% url 'admin-product-delete' product.pk %}" hx-target="#product-row-{{ product.pk }}" hx-swap="outerHTML" hx-confirm="{{ product.name }} حذف شود؟">حذف</button>
                             </td>
                         </tr>
                     {% empty %}
-                        <tr><td colspan="6">No products yet.</td></tr>
+                        <tr><td colspan="6">هنوز محصولی ثبت نشده است.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>

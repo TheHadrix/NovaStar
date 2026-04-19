@@ -1,14 +1,14 @@
 {% extends 'dashboard/panel_base.html' %}
 {% block panel_content %}
 <section class="panel narrow-panel">
-    <p class="eyebrow">Danger zone</p>
-    <h3>Delete {{ object_label }}?</h3>
-    <p>This action cannot be undone.</p>
+    <p class="eyebrow">منطقه حساس</p>
+    <h3>حذف {{ object_label }}؟</h3>
+    <p>این عملیات قابل بازگشت نیست.</p>
     <form method="post" class="stack-form">
         {% csrf_token %}
         <div class="action-links top-gap">
-            <button type="submit">Confirm delete</button>
-            <a href="javascript:history.back()">Cancel</a>
+            <button type="submit">تایید حذف</button>
+            <a href="javascript:history.back()">انصراف</a>
         </div>
     </form>
 </section>

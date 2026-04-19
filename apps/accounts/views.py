@@ -23,7 +23,7 @@ class AccountLoginView(LoginView):
 
 def account_logout(request):
     logout(request)
-    messages.success(request, 'You have been logged out.')
+    messages.success(request, 'شما از حساب کاربری خارج شدید.')
     return redirect('home')
 
 
@@ -52,7 +52,7 @@ def profile(request):
     form = ProfileForm(request.POST or None, request.FILES or None, instance=request.user)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Your profile was updated.')
+        messages.success(request, 'پروفایل شما به‌روزرسانی شد.')
         return redirect('account-profile')
     return render(request, 'accounts/profile.html', {'form': form})
 
@@ -66,7 +66,7 @@ def address_list(request):
         if address.is_default:
             request.user.addresses.update(is_default=False)
         address.save()
-        messages.success(request, 'Address saved successfully.')
+        messages.success(request, 'آدرس با موفقیت ذخیره شد.')
         return redirect('account-addresses')
     return render(request, 'accounts/addresses.html', {'form': form, 'addresses': request.user.addresses.all()})
 
@@ -75,7 +75,7 @@ def address_list(request):
 def address_delete(request, pk):
     address = get_object_or_404(Address, pk=pk, user=request.user)
     address.delete()
-    messages.success(request, 'Address removed.')
+    messages.success(request, 'آدرس حذف شد.')
     return redirect('account-addresses')
 
 
@@ -89,9 +89,9 @@ def toggle_wishlist(request, product_id):
     item, created = WishlistItem.objects.get_or_create(user=request.user, product_id=product_id)
     if not created:
         item.delete()
-        messages.info(request, 'Removed from wishlist.')
+        messages.info(request, 'محصول از علاقه‌مندی‌ها حذف شد.')
     else:
-        messages.success(request, 'Added to wishlist.')
+        messages.success(request, 'محصول به علاقه‌مندی‌ها اضافه شد.')
     return redirect(request.META.get('HTTP_REFERER', 'wishlist'))
 
 

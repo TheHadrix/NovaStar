@@ -1,24 +1,24 @@
 {% extends 'base.html' %}
-{% block title %}Checkout - Review{% endblock %}
+{% block title %}تسویه حساب - بازبینی{% endblock %}
 {% block content %}
-<section class="container page-head"><div><p class="eyebrow">Checkout</p><h1>Step 3 - Confirm everything</h1></div></section>
+<section class="container page-head"><div><p class="eyebrow">تسویه حساب</p><h1>مرحله ۳ - تایید نهایی سفارش</h1></div></section>
 <section class="container checkout-grid">
     <div class="panel">
-        <h3>Shipping address</h3>
+        <h3>آدرس ارسال</h3>
         <pre class="address-preview">{{ address }}</pre>
-        <h3>Payment mode</h3>
+        <h3>روش پرداخت</h3>
         <p>{{ checkout_data.payment_method }} / {{ checkout_data.simulation }}</p>
         <form method="post">
             {% csrf_token %}
-            <button type="submit">Place order</button>
+            <button type="submit">ثبت سفارش</button>
         </form>
     </div>
     <aside class="summary-card">
-        <p>Subtotal <strong>${{ totals.subtotal }}</strong></p>
-        <p>Discount <strong>${{ totals.discount }}</strong></p>
-        <p>Shipping <strong>${{ totals.shipping }}</strong></p>
-        <p>Total <strong>${{ totals.total }}</strong></p>
-        {% if coupon %}<p>Coupon <strong>{{ coupon.code }}</strong></p>{% endif %}
+        <p>جمع جزء <strong>${{ totals.subtotal }}</strong></p>
+        <p>تخفیف <strong>${{ totals.discount }}</strong></p>
+        <p>هزینه ارسال <strong>${{ totals.shipping }}</strong></p>
+        <p>مبلغ نهایی <strong>${{ totals.total }}</strong></p>
+        {% if coupon %}<p>کد تخفیف <strong>{{ coupon.code }}</strong></p>{% endif %}
     </aside>
 </section>
 {% endblock %}

@@ -1,10 +1,10 @@
 {% extends 'accounts/panel_base.html' %}
-{% block title %}Support center{% endblock %}
+{% block title %}مرکز پشتیبانی{% endblock %}
 {% block panel_content %}
 <section class="panel">
-    <h3>Your ticket activity</h3>
+    <h3>فعالیت تیکت‌های شما</h3>
     {% for ticket in tickets %}
         <div class="list-row bordered"><span>{{ ticket.subject }}</span><strong>{{ ticket.status }}</strong></div>
-    {% empty %}<p>No ticket activity yet.</p>{% endfor %}
+    {% empty %}<p>هنوز فعالیتی در بخش تیکت‌ها ندارید.</p>{% endfor %}
 </section>
 {% endblock %}

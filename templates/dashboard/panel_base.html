@@ -3,18 +3,18 @@
 <section class="container panel-shell admin-shell">
     <aside class="panel-sidebar admin-sidebar">
         <div class="panel-brand">
-            <p class="eyebrow">Admin panel</p>
-            <h2>Northstar Ops</h2>
+            <p class="eyebrow">پنل مدیریت</p>
+            <h2>مدیریت نوراستار</h2>
         </div>
         <nav class="panel-nav">
-            <a href="{% url 'admin-dashboard' %}" class="{% if request.resolver_match.url_name == 'admin-dashboard' %}active{% endif %}">Overview</a>
-            <a href="{% url 'admin-products' %}" class="{% if request.resolver_match.url_name == 'admin-products' %}active{% endif %}">Products</a>
-            <a href="{% url 'admin-categories' %}" class="{% if request.resolver_match.url_name == 'admin-categories' %}active{% endif %}">Categories</a>
-            <a href="{% url 'admin-orders' %}" class="{% if request.resolver_match.url_name == 'admin-orders' %}active{% endif %}">Orders</a>
-            <a href="{% url 'admin-customers' %}" class="{% if request.resolver_match.url_name == 'admin-customers' %}active{% endif %}">Customers</a>
-            <a href="{% url 'admin-coupons' %}" class="{% if request.resolver_match.url_name == 'admin-coupons' %}active{% endif %}">Coupons</a>
-            <a href="{% url 'admin-reviews' %}" class="{% if request.resolver_match.url_name == 'admin-reviews' %}active{% endif %}">Reviews</a>
-            <a href="{% url 'admin-support' %}" class="{% if request.resolver_match.url_name == 'admin-support' %}active{% endif %}">Support</a>
+            <a href="{% url 'admin-dashboard' %}" class="{% if request.resolver_match.url_name == 'admin-dashboard' %}active{% endif %}">نمای کلی</a>
+            <a href="{% url 'admin-products' %}" class="{% if request.resolver_match.url_name == 'admin-products' %}active{% endif %}">محصولات</a>
+            <a href="{% url 'admin-categories' %}" class="{% if request.resolver_match.url_name == 'admin-categories' %}active{% endif %}">دسته‌ها</a>
+            <a href="{% url 'admin-orders' %}" class="{% if request.resolver_match.url_name == 'admin-orders' %}active{% endif %}">سفارش‌ها</a>
+            <a href="{% url 'admin-customers' %}" class="{% if request.resolver_match.url_name == 'admin-customers' %}active{% endif %}">مشتریان</a>
+            <a href="{% url 'admin-coupons' %}" class="{% if request.resolver_match.url_name == 'admin-coupons' %}active{% endif %}">کدهای تخفیف</a>
+            <a href="{% url 'admin-reviews' %}" class="{% if request.resolver_match.url_name == 'admin-reviews' %}active{% endif %}">دیدگاه‌ها</a>
+            <a href="{% url 'admin-support' %}" class="{% if request.resolver_match.url_name == 'admin-support' %}active{% endif %}">پشتیبانی</a>
         </nav>
     </aside>
     <div class="panel-main">
@@ -24,9 +24,9 @@
                 <h1>{{ page_title }}</h1>
             </div>
             <div class="topbar-metrics">
-                <div><span>Revenue</span><strong>${{ metrics.revenue }}</strong></div>
-                <div><span>Paid orders</span><strong>{{ metrics.orders }}</strong></div>
-                <div><span>Open tickets</span><strong>{{ metrics.tickets_open }}</strong></div>
+                <div><span>درآمد</span><strong>${{ metrics.revenue }}</strong></div>
+                <div><span>سفارش‌های پرداخت‌شده</span><strong>{{ metrics.orders }}</strong></div>
+                <div><span>تیکت‌های باز</span><strong>{{ metrics.tickets_open }}</strong></div>
             </div>
         </section>
         {% block panel_content %}{% endblock %}
