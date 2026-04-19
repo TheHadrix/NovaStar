@@ -5,6 +5,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 
+from apps.accounts.models import WishlistItem
 from apps.orders.cart import Cart
 from apps.orders.models import OrderItem
 
@@ -16,10 +17,16 @@ def home(request):
     featured_products = Product.objects.filter(status='active', featured=True)[:8]
     new_arrivals = Product.objects.filter(status='active')[:8]
     top_categories = Category.objects.filter(parent=None).annotate(product_count=Count('products'))[:6]
+    wishlisted_product_ids = []
+    if request.user.is_authenticated:
+        wishlisted_product_ids = list(
+            WishlistItem.objects.filter(user=request.user).values_list('product_id', flat=True)
+        )
     return render(request, 'catalog/home.html', {
         'featured_products': featured_products,
         'new_arrivals': new_arrivals,
         'top_categories': top_categories,
+        'wishlisted_product_ids': wishlisted_product_ids,
     })
 
 
@@ -33,7 +40,17 @@ def product_list(request, category_slug=None):
     product_filter = ProductFilter(request.GET, queryset=products)
     paginator = Paginator(product_filter.qs.distinct(), 12)
     page_obj = paginator.get_page(request.GET.get('page'))
-    context = {'filter': product_filter, 'page_obj': page_obj, 'category': category}
+    wishlisted_product_ids = []
+    if request.user.is_authenticated:
+        wishlisted_product_ids = list(
+            WishlistItem.objects.filter(user=request.user).values_list('product_id', flat=True)
+        )
+    context = {
+        'filter': product_filter,
+        'page_obj': page_obj,
+        'category': category,
+        'wishlisted_product_ids': wishlisted_product_ids,
+    }
 
     if getattr(request, 'htmx', False):
         html = render_to_string('catalog/partials/product_grid.html', context, request=request)
@@ -68,12 +85,19 @@ def product_detail(request, slug):
     related_products = Product.objects.filter(status='active').filter(
         Q(category=product.category) | Q(tags__in=product.tags.all())
     ).exclude(pk=product.pk).distinct()[:4]
+    wishlisted_product_ids = []
+    if request.user.is_authenticated:
+        wishlisted_product_ids = list(
+            WishlistItem.objects.filter(user=request.user).values_list('product_id', flat=True)
+        )
     return render(request, 'catalog/product_detail.html', {
         'product': product,
         'form': form,
         'review_form': review_form,
         'can_review': can_review,
         'related_products': related_products,
+        'wishlisted_product_ids': wishlisted_product_ids,
+        'is_wishlisted': request.user.is_authenticated and product.id in wishlisted_product_ids,
     })
 
 

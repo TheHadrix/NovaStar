@@ -1,0 +1,27 @@
+{% if request.user.is_authenticated %}
+    {% if variant == 'detail' %}
+        <a id="wishlist-button-{{ product.id }}"
+           class="button ghost icon-button wishlist-detail-button {% if is_wishlisted %}active{% endif %} align-self-start"
+           href="{% url 'wishlist-toggle' product.id %}"
+           hx-post="{% url 'wishlist-toggle' product.id %}"
+           hx-target="#wishlist-button-{{ product.id }}"
+           hx-swap="outerHTML"
+           hx-vals='{"variant":"detail"}'
+           aria-label="{% if is_wishlisted %}حذف از علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}"
+           title="{% if is_wishlisted %}حذف از علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}">
+            <i class="{% if is_wishlisted %}fa-solid{% else %}fa-regular{% endif %} fa-bookmark"></i>
+        </a>
+    {% else %}
+        <a id="wishlist-button-{{ product.id }}"
+           href="{% url 'wishlist-toggle' product.id %}"
+           hx-post="{% url 'wishlist-toggle' product.id %}"
+           hx-target="#wishlist-button-{{ product.id }}"
+           hx-swap="outerHTML"
+           hx-vals='{"variant":"card"}'
+           class="wishlist-toggle {% if is_wishlisted %}active{% endif %}"
+           aria-label="{% if is_wishlisted %}حذف از علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}"
+           title="{% if is_wishlisted %}حذف از علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}">
+            <i class="{% if is_wishlisted %}fa-solid{% else %}fa-regular{% endif %} fa-bookmark"></i>
+        </a>
+    {% endif %}
+{% endif %}

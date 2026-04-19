@@ -38,11 +38,7 @@
                     {{ form.quantity }}
                     <button type="submit" name="add_to_cart">افزودن به سبد خرید</button>
                 </form>
-                {% if request.user.is_authenticated %}
-                    <a class="button ghost icon-button align-self-start" href="{% url 'wishlist-toggle' product.id %}" aria-label="ذخیره در علاقه‌مندی‌ها" title="ذخیره در علاقه‌مندی‌ها">
-                        <span aria-hidden="true">🔖</span>
-                    </a>
-                {% endif %}
+                {% include 'includes/wishlist_button.html' with product=product is_wishlisted=is_wishlisted variant='detail' %}
             </div>
         </div>
     </div>

@@ -9,6 +9,7 @@ from django.utils.decorators import method_decorator
 from django.views.generic import CreateView
 from django_ratelimit.decorators import ratelimit
 
+from apps.catalog.models import Product
 from apps.orders.models import Order
 from apps.supportdesk.models import SupportTicket
 
@@ -81,17 +82,33 @@ def address_delete(request, pk):
 
 @login_required
 def wishlist(request):
-    return render(request, 'accounts/wishlist.html', {'items': request.user.wishlist_items.select_related('product')})
+    items = request.user.wishlist_items.select_related('product')
+    return render(request, 'accounts/wishlist.html', {
+        'items': items,
+        'wishlisted_product_ids': list(items.values_list('product_id', flat=True)),
+    })
 
 
 @login_required
 def toggle_wishlist(request, product_id):
+    product = get_object_or_404(Product, pk=product_id)
     item, created = WishlistItem.objects.get_or_create(user=request.user, product_id=product_id)
+    is_wishlisted = created
     if not created:
         item.delete()
-        messages.info(request, 'محصول از علاقه‌مندی‌ها حذف شد.')
+        if not getattr(request, 'htmx', False):
+            messages.info(request, 'محصول از علاقه‌مندی‌ها حذف شد.')
+        is_wishlisted = False
     else:
-        messages.success(request, 'محصول به علاقه‌مندی‌ها اضافه شد.')
+        if not getattr(request, 'htmx', False):
+            messages.success(request, 'محصول به علاقه‌مندی‌ها اضافه شد.')
+    if getattr(request, 'htmx', False):
+        variant = request.GET.get('variant') or request.POST.get('variant') or 'card'
+        return render(request, 'includes/wishlist_button.html', {
+            'product': product,
+            'is_wishlisted': is_wishlisted,
+            'variant': variant,
+        })
     return redirect(request.META.get('HTTP_REFERER', 'wishlist'))
 
 

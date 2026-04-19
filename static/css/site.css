@@ -64,8 +64,9 @@ button, .button {
     border: 1px solid rgba(198, 93, 46, 0.18);
 }
 
-.icon-button span {
-    font-size: 1.35rem;
+.icon-button span,
+.icon-button i {
+    font-size: 1.25rem;
     line-height: 1;
 }
 
@@ -236,6 +237,41 @@ hr {
     background: var(--surface);
     box-shadow: var(--shadow);
     border-radius: 24px;
+    position: relative;
+}
+
+.wishlist-toggle,
+.wishlist-detail-button {
+    transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.wishlist-toggle {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 250, 244, 0.94);
+    border: 1px solid rgba(31, 26, 23, 0.08);
+    box-shadow: 0 12px 30px rgba(55, 38, 24, 0.15);
+    color: var(--muted);
+}
+
+.wishlist-toggle:hover,
+.wishlist-detail-button:hover {
+    transform: translateY(-1px);
+}
+
+.wishlist-toggle.active,
+.wishlist-detail-button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
 }
 
 .product-visual {

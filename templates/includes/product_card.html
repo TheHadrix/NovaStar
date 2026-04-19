@@ -1,4 +1,9 @@
 <article class="product-card card h-100 border-0">
+    {% if product.id in wishlisted_product_ids %}
+        {% include 'includes/wishlist_button.html' with product=product is_wishlisted=True variant='card' %}
+    {% else %}
+        {% include 'includes/wishlist_button.html' with product=product is_wishlisted=False variant='card' %}
+    {% endif %}
     <a href="{{ product.get_absolute_url }}" class="product-visual">
         {% if product.image %}
             <img src="{{ product.image.url }}" alt="{{ product.name }}">
