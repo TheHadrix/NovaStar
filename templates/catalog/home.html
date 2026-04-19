@@ -1,25 +1,25 @@
 {% extends 'base.html' %}
-{% block title %}Northstar Commerce{% endblock %}
+{% block title %}فروشگاه نوراستار{% endblock %}
 {% block content %}
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <p class="eyebrow">Monolithic Django commerce done right</p>
-            <h1>Elegant storefronts, fast checkout, and confident operations.</h1>
-            <p class="hero-text">A polished buying journey for customers, plus a pragmatic admin workspace for merchandising, support, and order operations.</p>
+            <p class="eyebrow">فروشگاه مدرن با تجربه کاربری روان</p>
+            <h1>ویترینی حرفه‌ای، خرید سریع و مدیریت مطمئن در یک تجربه یکپارچه.</h1>
+            <p class="hero-text">نوراستار برای نمایش منظم محصولات، جستجوی ساده، پرداخت سریع و مدیریت راحت فروشگاه طراحی شده است.</p>
             <div class="hero-actions">
-                <a class="button primary" href="{% url 'product-list' %}">Browse collection</a>
-                <a class="button ghost" href="{% url 'admin-dashboard' %}">Preview admin analytics</a>
+                <a class="button primary" href="{% url 'product-list' %}">مشاهده محصولات</a>
+                <a class="button ghost" href="{% url 'admin-dashboard' %}">نمایش داشبورد مدیریت</a>
             </div>
         </div>
         <div class="hero-panel">
             <div>
-                <strong>Fast checkout</strong>
-                <p>Coupons, address book, and simulated payments in a guided flow.</p>
+                <strong>تسویه حساب سریع</strong>
+                <p>کوپن، دفترچه آدرس و روند پرداخت مرحله‌به‌مرحله برای خریدی ساده‌تر.</p>
             </div>
             <div>
-                <strong>Live-ready admin</strong>
-                <p>Manage products, customers, reviews, and support tickets from one place.</p>
+                <strong>مدیریت آماده استفاده</strong>
+                <p>مدیریت محصولات، مشتریان، دیدگاه‌ها و تیکت‌های پشتیبانی در یک پنل واحد.</p>
             </div>
         </div>
     </div>
@@ -27,29 +27,33 @@
 
 <section class="container section-head">
     <div>
-        <p class="eyebrow">Featured</p>
-        <h2>Flagship products</h2>
+        <p class="eyebrow">پیشنهادی</p>
+        <h2>محصولات شاخص</h2>
     </div>
 </section>
-<section class="container product-grid">
-    {% for product in featured_products %}
-        {% include 'includes/product_card.html' with product=product %}
-    {% empty %}
-        <p>Add products from the admin to populate the storefront.</p>
-    {% endfor %}
+<section class="container">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-4">
+        {% for product in featured_products %}
+            <div class="col">
+                {% include 'includes/product_card.html' with product=product %}
+            </div>
+        {% empty %}
+            <p>برای نمایش ویترین، محصولی از پنل مدیریت اضافه کنید.</p>
+        {% endfor %}
+    </div>
 </section>
 
 <section class="container section-head">
     <div>
-        <p class="eyebrow">Explore</p>
-        <h2>Top-level categories</h2>
+        <p class="eyebrow">دسته‌بندی‌ها</p>
+        <h2>دسته‌های اصلی</h2>
     </div>
 </section>
 <section class="container category-grid">
     {% for category in top_categories %}
         <a class="category-card" href="{% url 'product-list-by-category' category.slug %}">
             <span>{{ category.name }}</span>
-            <strong>{{ category.product_count }} items</strong>
+            <strong>{{ category.product_count }} محصول</strong>
         </a>
     {% endfor %}
 </section>

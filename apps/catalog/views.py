@@ -52,7 +52,7 @@ def product_detail(request, slug):
 
     if request.method == 'POST' and 'add_to_cart' in request.POST and form.is_valid():
         Cart(request).add(product=product, quantity=form.cleaned_data['quantity'])
-        messages.success(request, f'{product.name} added to your cart.')
+        messages.success(request, f'{product.name} به سبد خرید شما اضافه شد.')
         return redirect('cart-detail')
 
     can_review = request.user.is_authenticated and OrderItem.objects.filter(order__user=request.user, order__payment_status='paid', product=product).exists()
@@ -62,7 +62,7 @@ def product_detail(request, slug):
             product=product,
             defaults={**review_form.cleaned_data, 'is_approved': False},
         )
-        messages.success(request, 'Review submitted for approval.')
+        messages.success(request, 'دیدگاه شما برای بررسی ثبت شد.')
         return redirect(product.get_absolute_url())
 
     related_products = Product.objects.filter(status='active').filter(

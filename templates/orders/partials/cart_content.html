@@ -4,7 +4,7 @@
             <article class="cart-item" id="cart-item-{{ item.product.id }}">
                 <div>
                     <h3>{{ item.product.name }}</h3>
-                    <p>${{ item.price }} each</p>
+                    <p>هر عدد ${{ item.price }}</p>
                 </div>
                 <form action="{% url 'cart-update' item.product.id %}" method="post" class="inline-form"
                       hx-post="{% url 'cart-update' item.product.id %}"
@@ -12,8 +12,8 @@
                       hx-swap="innerHTML"
                       hx-trigger="input changed delay:0ms from:input[name='quantity'], change from:input[name='quantity'], submit">
                     {% csrf_token %}
-                    <input type="number" min="1" inputmode="numeric" pattern="[0-9]*" name="quantity" value="{{ item.quantity }}" aria-label="Quantity for {{ item.product.name }}">
-                    <button type="submit">Update</button>
+                    <input type="number" min="1" inputmode="numeric" pattern="[0-9]*" name="quantity" value="{{ item.quantity }}" aria-label="تعداد برای {{ item.product.name }}">
+                    <button type="submit">به‌روزرسانی</button>
                 </form>
                 <strong>${{ item.total_price }}</strong>
                 <form action="{% url 'cart-remove' item.product.id %}" method="post"
@@ -21,16 +21,16 @@
                       hx-target="#cart-shell"
                       hx-swap="innerHTML">
                     {% csrf_token %}
-                    <button type="submit" class="link-button">Remove</button>
+                    <button type="submit" class="link-button">حذف</button>
                 </form>
             </article>
         {% empty %}
-            <p>Your cart is empty.</p>
+            <p>سبد خرید شما خالی است.</p>
         {% endfor %}
     </div>
     <aside class="summary-card">
-        <h3>Order summary</h3>
-        <p>Subtotal <strong>${{ cart.subtotal }}</strong></p>
-        <a class="button primary" href="{% url 'checkout-address' %}">Start checkout</a>
+        <h3>خلاصه سفارش</h3>
+        <p>جمع جزء <strong>${{ cart.subtotal }}</strong></p>
+        <a class="button primary" href="{% url 'checkout-address' %}">ادامه فرایند خرید</a>
     </aside>
 </section>

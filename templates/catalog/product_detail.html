@@ -1,77 +1,88 @@
 {% extends 'base.html' %}
-{% block title %}{{ product.name }} | Northstar{% endblock %}
+{% block title %}{{ product.name }} | نوراستار{% endblock %}
 {% block content %}
-<section class="container detail-grid" x-data="{activeImage: '{% if product.image %}{{ product.image.url }}{% elif product.gallery_images.first %}{{ product.gallery_images.first.image.url }}{% else %}''{% endif %}'}">
-    <div class="detail-media">
-        <template x-if="activeImage">
-            <img :src="activeImage" alt="{{ product.name }}">
-        </template>
-        <template x-if="!activeImage">
-            <div class="placeholder-art giant">{{ product.name|slice:':1' }}</div>
-        </template>
-        <div class="gallery-strip">
-            {% if product.image %}
-                <button type="button" class="thumb-button" @click="activeImage='{{ product.image.url }}'">
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                </button>
-            {% endif %}
-            {% for gallery in product.gallery_images.all %}
-                <button type="button" class="thumb-button" @click="activeImage='{{ gallery.image.url }}'">
-                    <img src="{{ gallery.image.url }}" alt="{{ gallery.alt_text|default:product.name }}">
-                </button>
-            {% endfor %}
+<section class="container py-4" x-data="{activeImage: '{% if product.image %}{{ product.image.url }}{% elif product.gallery_images.first %}{{ product.gallery_images.first.image.url }}{% else %}''{% endif %}'}">
+    <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-6">
+            <div class="detail-media">
+                <template x-if="activeImage">
+                    <img :src="activeImage" alt="{{ product.name }}">
+                </template>
+                <template x-if="!activeImage">
+                    <div class="placeholder-art giant">{{ product.name|slice:':1' }}</div>
+                </template>
+                <div class="gallery-strip">
+                    {% if product.image %}
+                        <button type="button" class="thumb-button" @click="activeImage='{{ product.image.url }}'">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </button>
+                    {% endif %}
+                    {% for gallery in product.gallery_images.all %}
+                        <button type="button" class="thumb-button" @click="activeImage='{{ gallery.image.url }}'">
+                            <img src="{{ gallery.image.url }}" alt="{{ gallery.alt_text|default:product.name }}">
+                        </button>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
-    </div>
-    <div>
-        <p class="eyebrow">{{ product.category.name|default:'General' }}</p>
-        <h1>{{ product.name }}</h1>
-        <p class="detail-price">${{ product.price }} {% if product.compare_at_price %}<span>${{ product.compare_at_price }}</span>{% endif %}</p>
-        <p>{{ product.description }}</p>
-        <div class="tag-row">{% for tag in product.tags.all %}<span>#{{ tag.name }}</span>{% endfor %}</div>
-        <form method="post" class="stack-form">
-            {% csrf_token %}
-            {{ form.quantity.label_tag }} {{ form.quantity }}
-            <button type="submit" name="add_to_cart">Add to cart</button>
-        </form>
-        {% if request.user.is_authenticated %}
-            <a class="button ghost" href="{% url 'wishlist-toggle' product.id %}">Toggle wishlist</a>
-        {% endif %}
+        <div class="col-12 col-lg-6">
+            <div class="panel detail-summary">
+                <p class="eyebrow">{{ product.category.name|default:'عمومی' }}</p>
+                <h1>{{ product.name }}</h1>
+                <p class="detail-price">${{ product.price }} {% if product.compare_at_price %}<span>${{ product.compare_at_price }}</span>{% endif %}</p>
+                <p>{{ product.description }}</p>
+                <div class="tag-row">{% for tag in product.tags.all %}<span>#{{ tag.name }}</span>{% endfor %}</div>
+                <form method="post" class="stack-form">
+                    {% csrf_token %}
+                    <label class="form-label" for="{{ form.quantity.id_for_label }}">تعداد</label>
+                    {{ form.quantity }}
+                    <button type="submit" name="add_to_cart">افزودن به سبد خرید</button>
+                </form>
+                {% if request.user.is_authenticated %}
+                    <a class="button ghost text-center" href="{% url 'wishlist-toggle' product.id %}">افزودن یا حذف از علاقه‌مندی‌ها</a>
+                {% endif %}
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="container section-head"><div><p class="eyebrow">Reviews</p><h2>Customer feedback</h2></div></section>
+<section class="container section-head"><div><p class="eyebrow">دیدگاه‌ها</p><h2>نظر مشتریان</h2></div></section>
 <section class="container review-grid">
     <div>
         {% for review in product.reviews.all %}
             {% if review.is_approved %}
                 <article class="review-card">
                     <strong>{{ review.title }}</strong>
-                    <p>{{ review.rating }}★ by {{ review.user }}</p>
+                    <p>{{ review.rating }}★ توسط {{ review.user }}</p>
                     <p>{{ review.comment }}</p>
                 </article>
             {% endif %}
         {% empty %}
-            <p>No reviews yet.</p>
+            <p>هنوز دیدگاهی ثبت نشده است.</p>
         {% endfor %}
     </div>
     <div class="panel">
-        <h3>Leave a review</h3>
+        <h3>ثبت دیدگاه</h3>
         {% if can_review %}
             <form method="post" class="stack-form">
                 {% csrf_token %}
                 {{ review_form.as_p }}
-                <button type="submit" name="submit_review">Submit review</button>
+                <button type="submit" name="submit_review">ارسال دیدگاه</button>
             </form>
         {% else %}
-            <p>You can review this product after purchasing it.</p>
+            <p>بعد از خرید این محصول می‌توانید دیدگاه خود را ثبت کنید.</p>
         {% endif %}
     </div>
 </section>
 
-<section class="container section-head"><div><p class="eyebrow">You may also like</p><h2>Related products</h2></div></section>
-<section class="container product-grid">
-    {% for product in related_products %}
-        {% include 'includes/product_card.html' with product=product %}
-    {% endfor %}
+<section class="container section-head"><div><p class="eyebrow">پیشنهاد ویژه</p><h2>محصولات مرتبط</h2></div></section>
+<section class="container">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-4">
+        {% for product in related_products %}
+            <div class="col">
+                {% include 'includes/product_card.html' with product=product %}
+            </div>
+        {% endfor %}
+    </div>
 </section>
 {% endblock %}

@@ -1,12 +1,14 @@
-<div class="product-grid">
+<div class="row row-cols-2 row-cols-md-3 row-cols-xxl-4 g-4">
     {% for product in page_obj %}
-        {% include 'includes/product_card.html' with product=product %}
+        <div class="col">
+            {% include 'includes/product_card.html' with product=product %}
+        </div>
     {% empty %}
-        <p>No products match your filters yet.</p>
+        <p class="panel m-0">هنوز محصولی با این فیلترها پیدا نشد.</p>
     {% endfor %}
 </div>
 <div class="pagination">
-    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
-    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">صفحه قبل</a>{% endif %}
+    <span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">صفحه بعد</a>{% endif %}
 </div>

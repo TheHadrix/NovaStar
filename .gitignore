@@ -1,3 +1,7 @@
 .venv
 media
 .idea
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

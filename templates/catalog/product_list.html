@@ -1,26 +1,55 @@
 {% extends 'base.html' %}
-{% block title %}Shop | Northstar{% endblock %}
+{% block title %}فروشگاه | نوراستار{% endblock %}
 {% block content %}
 <section class="container page-head">
-    <div>
-        <p class="eyebrow">Catalog</p>
-        <h1>{% if category %}{{ category.name }}{% else %}All products{% endif %}</h1>
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
+        <div>
+            <p class="eyebrow">فروشگاه</p>
+            <h1>{% if category %}{{ category.name }}{% else %}همه محصولات{% endif %}</h1>
+        </div>
+        <button class="btn btn-dark d-xl-none rounded-pill px-4" type="button" data-bs-toggle="collapse" data-bs-target="#mobileFilters" aria-expanded="false" aria-controls="mobileFilters">
+            فیلترها
+        </button>
     </div>
 </section>
-<section class="container shop-layout">
-    <aside class="filter-panel">
-        <form method="get" hx-get="." hx-target="#product-grid" hx-push-url="true">
-            <label>Search {{ filter.form.q }}</label>
-            <label>Category {{ filter.form.category }}</label>
-            <label>Tag {{ filter.form.tag }}</label>
-            <label>Min price {{ filter.form.min_price }}</label>
-            <label>Max price {{ filter.form.max_price }}</label>
-            <label>Featured {{ filter.form.featured }}</label>
-            <button type="submit">Apply filters</button>
-        </form>
-    </aside>
-    <div id="product-grid">
-        {% include 'catalog/partials/product_grid.html' %}
+<section class="container">
+    <div class="row g-4 align-items-start">
+        <aside class="col-12 col-xl-3">
+            <div id="mobileFilters" class="collapse d-xl-block filter-panel">
+                <form method="get" hx-get="." hx-target="#product-grid" hx-push-url="true" class="panel filter-card">
+                    <div>
+                        <label class="form-label">جستجو</label>
+                        {{ filter.form.q }}
+                    </div>
+                    <div>
+                        <label class="form-label">دسته‌بندی</label>
+                        {{ filter.form.category }}
+                    </div>
+                    <div>
+                        <label class="form-label">برچسب</label>
+                        {{ filter.form.tag }}
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label">حداقل قیمت</label>
+                            {{ filter.form.min_price }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">حداکثر قیمت</label>
+                            {{ filter.form.max_price }}
+                        </div>
+                    </div>
+                    <div class="form-check form-switch">
+                        {{ filter.form.featured }}
+                        <label class="form-check-label" for="{{ filter.form.featured.id_for_label }}">فقط محصولات ویژه</label>
+                    </div>
+                    <button type="submit" class="btn btn-dark rounded-pill w-100">اعمال فیلتر</button>
+                </form>
+            </div>
+        </aside>
+        <div class="col-12 col-xl-9" id="product-grid">
+            {% include 'catalog/partials/product_grid.html' %}
+        </div>
     </div>
 </section>
 {% endblock %}

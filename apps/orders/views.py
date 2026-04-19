@@ -34,7 +34,7 @@ def cart_add(request, product_id):
     form = CartUpdateForm(request.POST)
     if form.is_valid():
         cart.add(product, quantity=form.cleaned_data['quantity'])
-        messages.success(request, 'Cart updated.')
+        messages.success(request, 'سبد خرید به‌روزرسانی شد.')
     return _render_cart_response(request) if getattr(request, 'htmx', False) else redirect('cart-detail')
 
 
@@ -45,7 +45,7 @@ def cart_update(request, product_id):
     form = CartUpdateForm(request.POST)
     if form.is_valid():
         cart.add(product, quantity=form.cleaned_data['quantity'], override=True)
-        messages.success(request, 'Quantity updated.')
+        messages.success(request, 'تعداد محصول به‌روزرسانی شد.')
     return _render_cart_response(request) if getattr(request, 'htmx', False) else redirect('cart-detail')
 
 
@@ -54,7 +54,7 @@ def cart_remove(request, product_id):
     cart = Cart(request)
     product = get_object_or_404(Product, pk=product_id)
     cart.remove(product)
-    messages.info(request, 'Product removed from cart.')
+    messages.info(request, 'محصول از سبد خرید حذف شد.')
     return _render_cart_response(request) if getattr(request, 'htmx', False) else redirect('cart-detail')
 
 
@@ -66,10 +66,10 @@ def apply_coupon(request):
         coupon = get_valid_coupon(form.cleaned_data['code'])
         if coupon:
             request.session['coupon_id'] = coupon.id
-            messages.success(request, f'Coupon {coupon.code} applied.')
+            messages.success(request, f'کد تخفیف {coupon.code} اعمال شد.')
         else:
             request.session.pop('coupon_id', None)
-            messages.error(request, 'Coupon is invalid or expired.')
+            messages.error(request, 'کد تخفیف نامعتبر است یا تاریخ آن گذشته است.')
     return redirect('checkout-address')
 
 
@@ -84,7 +84,7 @@ def _session_coupon(request):
 def checkout_address(request):
     cart = Cart(request)
     if len(cart) == 0:
-        messages.info(request, 'Your cart is empty.')
+        messages.info(request, 'سبد خرید شما خالی است.')
         return redirect('product-list')
     form = CheckoutAddressForm(request.POST or None, user=request.user)
     if request.method == 'POST' and form.is_valid():
@@ -121,7 +121,7 @@ def checkout_review(request):
         return redirect('checkout-payment')
     address = request.user.addresses.filter(pk=checkout_data['address_id']).first()
     if not address:
-        messages.error(request, 'Selected address was not found.')
+        messages.error(request, 'آدرس انتخاب‌شده پیدا نشد.')
         return redirect('checkout-address')
     coupon = _session_coupon(request)
     totals = totals_for_cart(cart, coupon)
@@ -137,9 +137,9 @@ def checkout_review(request):
         request.session.pop(settings.CHECKOUT_SESSION_ID, None)
         request.session.pop('coupon_id', None)
         if order.payment_status == 'paid':
-            messages.success(request, 'Order placed successfully.')
+            messages.success(request, 'سفارش شما با موفقیت ثبت شد.')
         else:
-            messages.warning(request, 'Order created, but payment failed in the simulated gateway.')
+            messages.warning(request, 'سفارش ثبت شد، اما پرداخت در درگاه آزمایشی ناموفق بود.')
         return redirect('order-success', order_number=order.order_number)
     return render(request, 'orders/checkout_review.html', {'address': address, 'totals': totals, 'coupon': coupon, 'checkout_data': checkout_data})
 
