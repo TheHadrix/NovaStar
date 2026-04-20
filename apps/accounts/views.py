@@ -22,6 +22,11 @@ class AccountLoginView(LoginView):
     template_name = 'registration/login.html'
     authentication_form = LoginForm
 
+    def get_success_url(self):
+        if self.request.user.is_staff:
+            return reverse_lazy('admin-dashboard')
+        return super().get_success_url()
+
 
 def account_logout(request):
     logout(request)

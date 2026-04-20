@@ -47,7 +47,9 @@
                         <li class="nav-item"><a class="nav-link" href="{% url 'product-list' %}">فروشگاه</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'support-list' %}">پشتیبانی</a></li>
                         {% if request.user.is_authenticated %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'account-dashboard' %}">پنل کاربری</a></li>
+                            {% if not request.user.is_staff %}
+                                <li class="nav-item"><a class="nav-link" href="{% url 'account-dashboard' %}">پنل کاربری</a></li>
+                            {% endif %}
                             {% if request.user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'admin-dashboard' %}">مدیریت</a></li>{% endif %}
                             <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">خروج</a></li>
                         {% else %}
