@@ -15,6 +15,8 @@
             <a href="{% url 'admin-coupons' %}" class="{% if request.resolver_match.url_name == 'admin-coupons' %}active{% endif %}">کدهای تخفیف</a>
             <a href="{% url 'admin-reviews' %}" class="{% if request.resolver_match.url_name == 'admin-reviews' %}active{% endif %}">دیدگاه‌ها</a>
             <a href="{% url 'admin-support' %}" class="{% if request.resolver_match.url_name == 'admin-support' %}active{% endif %}">پشتیبانی</a>
+            <a href="{% url 'password_change' %}">تغییر رمز عبور</a>
+            <a href="/admin/password_change/">تغییر رمز در جنگو ادمین</a>
         </nav>
     </aside>
     <div class="panel-main">

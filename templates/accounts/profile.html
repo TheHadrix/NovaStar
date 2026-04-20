@@ -3,6 +3,7 @@
 {% block panel_content %}
 <section class="panel narrow-panel">
     <h3>تنظیمات پروفایل</h3>
+    <p class="helper-text">برای به‌روزرسانی رمز عبور، از <a href="{% url 'password_change' %}">صفحه تغییر رمز عبور</a> استفاده کنید.</p>
     <form method="post" enctype="multipart/form-data" class="stack-form">
         {% csrf_token %}
         {{ form.as_p }}

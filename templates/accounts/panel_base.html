@@ -12,6 +12,7 @@
             <a href="{% url 'wishlist' %}" class="{% if request.resolver_match.url_name == 'wishlist' %}active{% endif %}">علاقه‌مندی‌ها</a>
             <a href="{% url 'account-addresses' %}" class="{% if request.resolver_match.url_name == 'account-addresses' %}active{% endif %}">آدرس‌ها</a>
             <a href="{% url 'account-profile' %}" class="{% if request.resolver_match.url_name == 'account-profile' %}active{% endif %}">پروفایل</a>
+            <a href="{% url 'password_change' %}" class="{% if request.resolver_match.url_name == 'password_change' or request.resolver_match.url_name == 'password_change_done' %}active{% endif %}">تغییر رمز عبور</a>
             <a href="{% url 'support-list' %}" class="{% if request.resolver_match.url_name == 'support-list' or request.resolver_match.url_name == 'support-detail' %}active{% endif %}">پشتیبانی</a>
         </nav>
     </aside>
