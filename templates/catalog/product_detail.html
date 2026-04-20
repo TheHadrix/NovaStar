@@ -27,8 +27,16 @@
         </div>
         <div class="col-12 col-lg-6">
             <div class="panel detail-summary">
-                <p class="eyebrow">{{ product.category.name|default:'عمومی' }}</p>
-                <h1>{{ product.name }}</h1>
+            <div class="d-flex justify-content-between">
+                <div>
+                    <p class="eyebrow">{{ product.category.name|default:'عمومی' }}</p>
+                    <h1>{{ product.name }}</h1>
+                </div>
+                <div>
+                    {% include 'includes/wishlist_button.html' with product=product is_wishlisted=is_wishlisted variant='detail' %}
+                </div>
+            </div>
+
                 <p class="detail-price">${{ product.price }} {% if product.compare_at_price %}<span>${{ product.compare_at_price }}</span>{% endif %}</p>
                 <p>{{ product.description }}</p>
                 <div class="tag-row">{% for tag in product.tags.all %}<span>#{{ tag.name }}</span>{% endfor %}</div>
@@ -38,7 +46,6 @@
                     {{ form.quantity }}
                     <button type="submit" name="add_to_cart">افزودن به سبد خرید</button>
                 </form>
-                {% include 'includes/wishlist_button.html' with product=product is_wishlisted=is_wishlisted variant='detail' %}
             </div>
         </div>
     </div>

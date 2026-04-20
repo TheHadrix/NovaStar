@@ -1,4 +1,5 @@
 {% extends 'dashboard/panel_base.html' %}
+{% load static %}
 {% block title %}داشبورد مدیریت{% endblock %}
 {% block panel_content %}
 {{ sales_chart_data|json_script:'sales-chart-data' }}
@@ -43,7 +44,8 @@
         {% empty %}<p>هنوز تیکتی ثبت نشده است.</p>{% endfor %}
     </div>
 </section>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{#    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>#}
+<script src="{% static 'css_libraries/chart.umd.min.js' %}"></script>
 <script>
   const salesChartData = JSON.parse(document.getElementById('sales-chart-data').textContent);
   const trafficChartData = JSON.parse(document.getElementById('traffic-chart-data').textContent);

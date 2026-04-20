@@ -55,7 +55,7 @@ button, .button {
 }
 
 .icon-button {
-    min-width: 54px;
+    min-width: 54px !important;
     min-height: 54px;
     padding: 0;
     display: inline-flex;
@@ -209,6 +209,7 @@ hr {
     box-shadow: var(--shadow);
     border-radius: 28px;
     padding: 1.5rem;
+    min-width: 0;
 }
 
 .hero-panel {
@@ -619,6 +620,7 @@ hr {
 .panel-main {
     display: grid;
     gap: 1.25rem;
+    min-width: 0;
 }
 
 .panel-topbar {
@@ -649,8 +651,11 @@ hr {
 }
 
 .table-shell {
-    overflow: auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
     max-width: 100%;
+    -webkit-overflow-scrolling: touch;
 }
 
 .data-table {
@@ -691,6 +696,12 @@ hr {
 
 .admin-products-table .data-table {
     min-width: 680px;
+}
+
+.panel-shell > *,
+.panel-split > *,
+.panel > * {
+    min-width: 0;
 }
 
 .action-links {
