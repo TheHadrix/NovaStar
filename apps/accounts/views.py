@@ -13,13 +13,14 @@ from apps.catalog.models import Product
 from apps.orders.models import Order
 from apps.supportdesk.models import SupportTicket
 
-from .forms import AddressForm, ProfileForm, SignUpForm
+from .forms import AddressForm, LoginForm, ProfileForm, SignUpForm
 from .models import Address, WishlistItem
 
 
 @method_decorator(ratelimit(key='ip', rate='5/m', method='POST', block=True), name='dispatch')
 class AccountLoginView(LoginView):
     template_name = 'registration/login.html'
+    authentication_form = LoginForm
 
 
 def account_logout(request):
