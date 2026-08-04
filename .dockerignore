@@ -1,0 +1,11 @@
+.venv
+.linuxvenv
+media
+.idea
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+staticfiles
+bugs.txt

@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - SECRET_KEY=your-super-secret-key-here
+      - ALLOWED_HOSTS=localhost,127.0.0.1,yourdomain.com
+    volumes:
+      - django_media:/app/media
+      - django_static:/app/staticfiles
+      - ./db.sqlite3:/app/db.sqlite3
+
+volumes:
+  django_media:
+  django_static:

@@ -1,4 +1,4 @@
-# Northstar Commerce
+# NovaStar Commerce
 
 A monolithic Django e-commerce starter with traditional SSR templates, HTMX/Alpine enhancements, customer account flows, support tickets, and fully custom customer/admin panels.
 

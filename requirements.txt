@@ -11,3 +11,4 @@ packaging==26.1
 pillow==12.2.0
 sqlparse==0.5.5
 Faker
+whitenoise
